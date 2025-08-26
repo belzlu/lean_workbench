@@ -1,0 +1,30 @@
+/* --- Brand CSS Variables (Consolidated & Refined) --- */
+:root {
+    /* Primary Palette (Based on the modern visual style) */
+    --brand-blue: #5D9CEC;
+    --brand-dark-blue: #1f222c;
+    --brand-light-blue-bg: #f0f5fb;
+    --brand-accent-red: #F76B6A;
+    --brand-accent-teal: #4FD1C5;
+    --brand-accent-navy: #4A7B9D;
+    --brand-accent-dark-navy: #3563A8;
+
+    /* Neutrals */
+    --brand-light-gray: #E7EAF0;
+    --brand-page-bg: #F5F7FA;
+    --brand-off-white: #FFFDFB;
+    --brand-mid-gray: #475569; /* darkened for better contrast */
+    --brand-dark-gray: #4d4d4d;
+
+    /* Typography */
+    --brand-text-primary: #1f222c;
+    --brand-text-secondary: #374151; /* darkened for better contrast */
+    --font-family-primary: 'Montserrat', sans-serif;
+
+    /* Sword token aliases for pie/legend colors (global scope) */
+    --sword-coral-500: var(--brand-accent-red);
+    --sword-blue-500: var(--brand-blue);
+    --sword-gray-300: var(--brand-mid-gray);
+    --sword-gray-200: var(--brand-light-gray);
+    --sword-gray-100: #F1F5F9;
+}

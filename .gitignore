@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+.venv/
+.DS_Store
+
+# Outputs
+temp/
+output/
+*.zip
+*.png
+*.pdf
+
+# Node
+node_modules/

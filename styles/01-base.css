@@ -1,0 +1,49 @@
+/* --- Foundational Styles --- */
+body {
+    background-color: var(--brand-page-bg);
+    font-family: var(--font-family-primary);
+    margin: 0;
+    padding: 0.5in;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    counter-reset: page-counter;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.page {
+    background-color: var(--brand-off-white);
+    color: var(--brand-text-primary);
+    width: 8.5in;
+    height: 11in;
+    margin: 0 auto 0.5in auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 0.75in;
+    counter-increment: page-counter;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0.5in;
+    left: 0.75in;
+    right: 0.75in;
+    font-size: 9pt;
+    color: var(--brand-dark-gray);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Exclude cover page from numbering */
+.page:not(.page-cover) .page-number::before {
+    content: counter(page-counter);
+}
+
+.page-cover {
+    counter-increment: none;
+}
+

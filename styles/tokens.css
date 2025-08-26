@@ -1,0 +1,108 @@
+/*
+ Design System Tokens
+ - Brand-aligned tokens using CSS variables
+ - Includes legacy alias variables (prefixed --sword-*) for backward compatibility
+ - Dark mode stubs provided (commented)
+*/
+
+:root {
+  /* Font */
+  --font-primary: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+
+  /* Colors */
+  --color-white: #FFFFFF;
+  --color-text: #1F222C; /* Text */
+  --color-page-bg: #F5F7FA; /* Page BG */
+  --color-primary-50: #EBF8FF; /* light tint */
+  --color-primary-500: #5D9CEC; /* Primary */
+  --color-primary-700: #4A7B9D; /* Navy */
+  --color-primary-800: #3563A8; /* Dark Navy */
+  --color-coral-500: #F76B6A; /* Coral */
+  --color-teal-500: #4FD1C5; /* Teal */
+  --color-yellow-500: #F6E05E; /* Supporting */
+
+  /* Neutrals */
+  --color-ink-900: #1F222C;
+  --color-ink-700: #4D4D4D;
+  --color-gray-50: #FBF9F7;
+  --color-gray-75: #FFFDFB;
+  --color-gray-200: #E2E8F0;
+  --color-gray-300: #E7EAF0; /* Light Gray */
+  --color-gray-400: #A0AEC0;
+  --color-gray-500: #A0AEC0;
+  --color-gray-600: #6B7280;
+
+  /* Accents */
+  --color-roi-green: #48BB78;
+
+  /* Spacing scale (px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius (px) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 1px 3px rgba(0,0,0,.05), 0 8px 16px rgba(0,0,0,.05);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,.12);
+
+  /* Breakpoints (px) */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* Z-index scale */
+  --z-base: 0;
+  --z-overlay: 10;
+  --z-modal: 100;
+
+  /* Page size (in) */
+  --page-width-in: 8.5in;
+  --page-height-in: 11in;
+
+  /* Chart slot sizes (in) */
+  --slot-half-w: 3.5in;
+  --slot-half-h: 3.0in;
+  --slot-wide-w: 7.3in;
+  --slot-wide-h: 4.5in;
+
+  /* Legacy alias variables (back-compat for existing HTML/SVG) */
+  --sword-blue-50: var(--color-primary-50);
+  --sword-blue-500: var(--color-primary-500);
+  --sword-blue-700: var(--color-primary-700);
+  --sword-blue-900: var(--color-primary-800);
+  --sword-coral-500: var(--color-coral-500);
+  --sword-teal-500: var(--color-teal-500);
+  --sword-yellow-500: var(--color-yellow-500);
+  --sword-ink-900: var(--color-ink-900);
+  --sword-ink-700: var(--color-ink-700);
+  --sword-gray-50: var(--color-gray-50);
+  --sword-gray-75: var(--color-gray-75);
+  --sword-gray-200: var(--color-gray-200);
+  --sword-gray-300: var(--color-gray-300);
+  --sword-gray-400: var(--color-gray-400);
+  --sword-gray-500: var(--color-gray-500);
+  --sword-gray-600: var(--color-gray-600);
+  --white: var(--color-white);
+  --roi-green: var(--color-roi-green);
+}
+
+/* Dark mode stubs (opt-in)
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0F141B;
+    --color-text: #F7FAFC;
+    --color-gray-300: #2D3748;
+    --shadow-md: 0 1px 3px rgba(0,0,0,.35), 0 8px 16px rgba(0,0,0,.35);
+  }
+}
+*/

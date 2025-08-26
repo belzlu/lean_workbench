@@ -1,0 +1,6 @@
+/* KPI tiles */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(1.2in,1fr));gap:.25in;margin-top:.3in}
+.kpi{background:var(--color-gray-75);border:1px solid var(--color-gray-300);border-radius:10pt;padding:.25in;text-align:center}
+.kpi .value{font:700 24pt/1 var(--font-primary);color:var(--color-ink-900)}
+.kpi .label{font:600 10pt/1.2 var(--font-primary);color:var(--color-gray-600);margin-top:6pt}
+.kpi.highlight .value{color:var(--color-primary-500)}

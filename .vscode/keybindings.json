@@ -1,0 +1,27 @@
+[
+  {
+    "key": "cmd+shift+o",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Open Current Deck in Chrome & Print",
+    "when": "resourceLangId == html && isMac"
+  },
+  {
+    "key": "ctrl+shift+o",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Open Current Deck in Chrome & Print",
+    "when": "resourceLangId == html && isLinux"
+  },
+  {
+    "key": "ctrl+shift+o",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Open Current Deck in Chrome & Print",
+    "when": "resourceLangId == html && isWindows"
+  }
+  ,
+  {
+    "key": "cmd+shift+p",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Open Current Deck in Chrome & Auto-Print (macOS)",
+    "when": "resourceLangId == html && isMac"
+  }
+]

@@ -1,0 +1,8 @@
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  body{padding:0;margin:0;background:#fff}
+  .slide-deck-page{margin:0;box-shadow:none;border-radius:0;page-break-after:always}
+  .slide-deck-page:last-of-type{page-break-after:auto}
+  .page-break-before{page-break-before:always}
+  .page-break-after{page-break-after:always}
+}

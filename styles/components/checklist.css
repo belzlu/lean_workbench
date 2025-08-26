@@ -1,0 +1,6 @@
+/* Checklist */
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10pt}
+.checklist li{display:flex;gap:10pt;align-items:flex-start}
+.check{width:16px;height:16px;border-radius:4px;flex:0 0 16px;background:var(--color-primary-500);position:relative;margin-top:4px}
+.check::after{content:'';position:absolute;left:4px;top:2px;width:7px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.check.gray{background:var(--color-gray-400)}

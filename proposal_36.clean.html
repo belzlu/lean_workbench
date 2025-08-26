@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sword Health Proposal for NorthRiver Manufacturing</title>
+    <style>
+        /* --- Google Font Import --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+        /* --- Brand CSS Variables --- */
+        :root {
+            --brand-blue: #5D9CEC; /* v2 primary brand blue */
+            --brand-dark-blue: #1f222c;
+            --brand-light-blue-bg: #f0f5fb;
+            --brand-accent-red: #F76B6A; /* v2 coral */
+            --brand-secondary-yellow: #FFD166;
+            --brand-light-gray: #E7EAF0;
+            --brand-page-bg: #F5F7FA; /* v2 page backdrop */
+            --brand-off-white: #FFFDFB;
+            --brand-mid-gray: #A0AEC0;
+            --brand-dark-gray: #4d4d4d;
+            --brand-text-primary: #1f222c;
+            --brand-text-secondary: #6B7280;
+            --brand-text-on-dark: #ffffff;
+            --font-family-primary: 'Montserrat', sans-serif;
+        }
+
+        /* --- Foundational Styles --- */
+        body {
+            background-color: var(--brand-page-bg);
+            font-family: var(--font-family-primary);
+            margin: 0;
+            padding: 0.5in;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            counter-reset: page-counter;
+        }
+
+        .page {
+            background-color: var(--brand-off-white);
+            color: var(--brand-text-primary);
+            width: 8.5in;
+            height: 11in;
+            margin: 0 auto 0.5in auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 0.75in;
+            counter-increment: page-counter;
+        }
+
+        /* --- Layout Systems (Enhanced) --- */
+    .layout-hero { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; height: 100%; }
+        .layout-content-full { display: flex; flex-direction: column; flex-grow: 1; }
+        .layout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; align-items: start; }
+        .layout-four-quad { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; flex-grow: 1; align-content: center; }
+        .layout-three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%; align-items: start; }
+        .layout-sidebar-left { display: grid; grid-template-columns: 4fr 6fr; gap: 40px; width: 100%; align-items: center; flex-grow:1; }
+        .layout-sidebar-right { display: grid; grid-template-columns: 7fr 3fr; gap: 40px; width: 100%; align-items: start; }
+        .layout-two-col--centered { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; height: 100%; align-items: center; }
+
+        /* --- Typography --- */
+        h1 { font: 600 32pt/1.2 var(--font-family-primary); color: var(--brand-text-primary); text-align: center; margin: 0; }
+        h2 { font: 700 20pt/1.2 var(--font-family-primary); color: var(--brand-text-primary); padding-bottom: 12px; border-bottom: 2px solid var(--brand-light-gray); margin: 0 0 1.5rem 0; }
+        h3 { font: 600 16pt/1.3 var(--font-family-primary); color: var(--brand-text-primary); margin: 0 0 0.75rem 0; }
+        p, li { font: 400 11pt/1.5 var(--font-family-primary); color: var(--brand-text-secondary); }
+        ul, ol { padding-left: 0; list-style: none; margin: 0; }
+
+        .footer { position: absolute; bottom: 0.5in; left: 0.75in; right: 0.75in; font-size: 9pt; color: var(--brand-dark-gray); display: flex; justify-content: space-between; }
+        .footer .page-number::before { content: counter(page-counter); }
+        .subtitle { font-size: 16pt; font-weight: 500; color: var(--brand-text-secondary); margin-top: 1rem; }
+        .header-so-what { text-align: center; font-weight: 600; color: var(--brand-blue); margin-top: 2rem; font-size: 12pt; }
+
+        /* --- Component Library (Redesigned) --- */
+        .info-card { display: flex; align-items: flex-start; text-align: left; }
+        .info-card .icon-container { flex-shrink: 0; margin-right: 16px; background-color: var(--brand-light-blue-bg); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+        .info-card .icon-svg { width: 24px; height: 24px; fill: var(--brand-blue); }
+        .info-card .label { font: 600 12pt/1.4 var(--font-family-primary); color: var(--brand-text-primary); margin: 0 0 4px 0; }
+        .info-card .description { font-size: 10pt; color: var(--brand-text-secondary); margin: 0; }
+
+        .stat-callout { text-align: center; padding: 1.5rem; }
+        .stat-callout .value { font: 600 52pt/1.1 var(--font-family-primary); color: var(--brand-blue); margin-bottom: 0.5rem; }
+        .stat-callout .label { font: 500 14pt/1.4 var(--font-family-primary); color: var(--brand-text-secondary); }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 1.2rem; }
+        .data-table th, .data-table td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        .data-table th { font-weight: 600; font-size: 11pt; color: var(--brand-text-secondary); }
+        .data-table td { font-size: 11pt; line-height: 1.5; color: var(--brand-text-primary);}
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table .highlight-col { font-weight: 600; color: var(--brand-blue); }
+        
+        .quote-block { border-left: 4px solid var(--brand-blue); padding-left: 2rem; margin-top: 2rem; }
+        .quote-block p { font-size: 16pt; font-weight: 500; line-height: 1.5; color: var(--brand-text-primary); margin: 0; }
+
+        .feature-list { list-style: none; padding-left: 0; }
+        .feature-list li { padding-left: 2em; position: relative; margin-bottom: 1em; font-size: 11pt; line-height: 1.5; color: var(--brand-text-primary); }
+        .feature-list li::before { content: '✓'; position: absolute; left: 0; top: 0; font-weight: 600; font-size: 16pt; color: var(--brand-blue); }
+
+        .process-steps { list-style: none; padding-left: 0; margin-top: 1.5rem; counter-reset: steps-counter; }
+        .process-steps li { counter-increment: steps-counter; display: flex; align-items: flex-start; margin-bottom: 1.5rem; font-size: 11pt; font-weight: 500; color: var(--brand-text-primary); }
+        .process-steps li::before { content: counter(steps-counter); background-color: var(--brand-blue); color: white; font-weight: 600; border-radius: 50%; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; margin-right: 1rem; flex-shrink: 0; }
+        
+    .hero-tile { background-image: linear-gradient(135deg, var(--brand-light-blue-bg), var(--brand-off-white)); color: #000; padding: 1.5rem; border-radius: 12px; text-align: center; margin-top: 2rem; }
+    .hero-tile h3 { color: inherit; font-size: 18pt; border: none; padding-bottom: 0; }
+
+        /* --- Building Blocks Styles --- */
+    .blocks-container { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 2rem; flex-grow: 1; text-align: center; gap: 4rem; }
+    .blocks-stack { display: flex; flex-direction: column; }
+        .blocks-stack h3 { margin-top: 1rem; border: none; font-size: 16pt; padding-bottom: 0; }
+    .block { padding: 1rem 2rem; color: white; font-weight: 600; font-size: 12pt; border-radius: 12px; margin-top: 10px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 2px 6px rgba(0,0,0,0.08); min-width: 300px; }
+    .block-roi { background-color: var(--brand-accent-red); }
+    .block-price { background-color: #4FD1C5; }
+    .block-outcomes { background-color: #5D9CEC; }
+    .block-tech { background-color: #4A7B9D; }
+    .block-dpt { background-color: #3563A8; }
+    .block-light { color: var(--brand-text-primary); }
+    .block-proxy { background-color: #E9EEF5; }
+    .block-byod { background-color: #E1E7F0; }
+    .block-coach { background-color: #D9E0EB; }
+
+        /* --- Background Modifiers --- */
+        .page-gradient { background-image: linear-gradient(135deg, var(--brand-light-blue-bg), var(--brand-off-white)); }
+    .page-gradient h1 { text-align: left; }
+        .page-gradient .subtitle { color: var(--brand-text-secondary); }
+
+        /* --- Utility Classes --- */
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .text-center { text-align: center; }
+
+    /* --- New Comparison Layout Utilities --- */
+    .content-grid { flex-grow: 1; display: grid; grid-template-columns: 6fr 4fr; gap: 3rem; padding-top: 1rem; }
+    .main-content h3 { font-size: 16px; font-weight: 700; color: var(--brand-text-primary); margin-bottom: 0.75rem; }
+    .sidebar { border-left: 1px solid var(--brand-light-gray); padding-left: 2rem; height: 100%; }
+    .sidebar h3 { font-size: 12px; font-weight: 700; color: var(--brand-dark-gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1.5rem; }
+    .metric { margin-bottom: 2rem; }
+    .metric-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--brand-text-primary); margin-bottom: 8px; }
+    .metric-value { font-weight: 700; color: var(--brand-blue); }
+    .bar-container { width: 100%; height: 8px; background-color: var(--brand-light-gray); border-radius: 4px; overflow: hidden; }
+    .bar { height: 100%; background-color: var(--brand-blue); border-radius: 4px; }
+    .bar--muted { background-color: var(--brand-mid-gray); }
+    .bar-w-100 { width: 100%; }
+    .bar-w-90 { width: 90%; }
+    .bar-w-75 { width: 75%; }
+    .bar-w-63 { width: 62.5%; }
+    .bar-w-50 { width: 50%; }
+
+    /* --- Sidebar Layout Utilities --- */
+    .content-container { flex-grow: 1; display: grid; grid-template-columns: 4fr 6fr; gap: 2.5rem; align-items: center; }
+    .text-content h2.h2-accent { border-left: 4px solid var(--brand-blue); padding-left: 0.25in; }
+    .h2-accent { border-left: 4px solid var(--brand-blue); padding-left: 0.25in; }
+    .text-item h3 { font-size: 14px; font-weight: 700; color: var(--brand-text-primary); margin-top: 2rem; margin-bottom: 0.5rem; }
+    .text-item p { font-size: 11px; line-height: 1.6; color: var(--brand-text-secondary); }
+
+    /* --- Reusable Components Utilities --- */
+    .component-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; align-items: start; }
+    .component-block { border: 1px solid var(--brand-light-gray); border-radius: 8px; padding: 0.75rem; background: var(--brand-off-white); }
+    .component-block h3 { font: 600 12pt/1.3 var(--font-family-primary); color: var(--brand-text-primary); margin: 0 0 0.5rem; border: none; padding-bottom: 0; }
+    .chart-legend { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.5rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 10pt; color: var(--brand-text-secondary); }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .swatch-a { background-color: var(--brand-blue); }
+    .swatch-b { background-color: #4FD1C5; }
+
+    /* --- Slide 2 minimal components --- */
+    .rule{ border:0; border-top:1px solid #E7EAF0; margin:10px 0 18px; }
+    .lede-bullets{ margin:0 0 18px; padding-left:18px; list-style:disc; }
+    .lede-bullets li{ margin:6px 0; line-height:1.5; }
+    .pillars{ margin:18px 0 16px; padding-left:0; list-style:none; }
+    .pillars li{ margin:8px 0; padding-left:0; }
+    .kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:16px 0 0; }
+    .kpi{ background:#F6F9FF; border:1px solid #E1E8FF; border-radius:12px; padding:14px; text-align:center; }
+    .kpi-val{ display:block; font:700 22px/1.1 var(--font-family-primary); color:#1f222c; }
+    .kpi-label{ display:block; font:600 12px/1.4 var(--font-family-primary); color:#6b7280; margin-top:6px; }
+    .footnote{ margin-top:10px; font:500 11px/1.4 var(--font-family-primary); color:#6b7280; }
+
+        /* --- Print Styles --- */
+        @page { size: 8.5in 11in; margin: 0; }
+        @media print {
+            html, body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body > *:not(.page) { display: none !important; }
+            .page { width: 8.5in !important; height: 11in !important; margin: 0 !important; box-shadow: none !important; page-break-inside: avoid !important; break-inside: avoid !important; page-break-after: always !important; break-after: page !important; background: var(--brand-off-white) !important; }
+            .page:last-of-type { page-break-after: auto !important; break-after: auto !important; }
+            .page-gradient { background-image: linear-gradient(135deg, var(--brand-light-blue-bg), var(--brand-off-white)) !important; }
+        }
+
+    /* --- Brand CSS v2 compatibility layer --- */
+    .action-title { font: 700 26px/1.28 var(--font-family-primary); color: #0F172A; margin: 0 0 8px; letter-spacing: 0.1px; }
+    .kicker { font: 600 13px/1.4 var(--font-family-primary); color: #4B5563; text-transform: uppercase; letter-spacing: 0.08em; padding: 10px 0 14px; border-bottom: 2px solid #F3F4F6; margin-bottom: 20px; }
+    .takeaway-box { border-left: 6px solid var(--brand-accent-red); background-color: #FFF6F5; padding: 14px 16px; font-weight: 600; color: #1F2937; margin-top: 18px; border-radius: 6px; }
+    .kpi-number { font-size: 42px; font-weight: 700; color: var(--brand-blue); line-height: 1; margin: 0 0 6px; display: block; }
+    .kpi-label { font-size: 12px; color: #374151; font-weight: 600; letter-spacing: 0.2px; text-transform: uppercase; }
+    /* Harmonize inline SVG palette */
+    svg .bar-sword { fill: var(--brand-blue) !important; }
+    svg .bar-market { fill: #C7CDD7 !important; }
+    svg .line-sword { stroke: var(--brand-blue) !important; }
+    svg .line-market { stroke: #9AA4B2 !important; }
+    svg .value, svg .label { font-family: var(--font-family-primary) !important; }
+    /* Decision slide large bullets */
+    .decision-one-liner { font: 800 22pt/1.3 var(--font-family-primary); color: var(--brand-text-primary); margin: 0 0 0.35in 0; border: none; padding: 0; }
+    .bullets-large { list-style: disc; padding-left: 1.2rem; margin: 0; }
+    .bullets-large li { font: 700 14pt/1.6 var(--font-family-primary); color: var(--brand-text-primary); margin: 0 0 0.4rem 0; }
+    /* Title slide tokens and styles (scoped to title components) */
+    :root{ --sword-blue:#5D9CEC; --ink:#1f222c; --muted:#6b7280; }
+    .logo { height: 36px; width: auto; display: block; margin: 16px 0 32px; }
+    .title { font: 700 44px/1.15 var(--font-family-primary); color: var(--ink); margin: 0 0 8px; text-align: left; }
+    .title::before { content: ""; display: inline-block; vertical-align: middle; width: 6px; height: 1.05em; margin-right: 14px; background: var(--sword-blue); border-radius: 2px; }
+    .subtitle { font: 500 18px/1.45 var(--font-family-primary); color: var(--muted); margin: 0 0 20px; }
+    .subtitle + .bullets { border-top: 2px solid #d9e6fb; padding-top: 16px; }
+    .bullets { list-style: none; padding: 0; margin: 0; }
+    .bullets li { margin: 6px 0; font: 500 16px/1.5 var(--font-family-primary); color: var(--ink); }
+    .title-date { font: 500 12pt/1.4 var(--font-family-primary); color: var(--brand-text-secondary); margin-top: 8px; }
+    /* Title slide: client line + spacing tweaks */
+    .client.muted{margin:6px 0 4px;font:500 12px/1.4 'Montserrat',sans-serif;color:#6b7280}
+    .bullets{margin-top:24px}
+    /* Optional compatibility: support .kpi .val/.lbl naming */
+    .kpi .val{display:block;font:700 20px/1.1 'Montserrat',sans-serif}
+    .kpi .lbl{display:block;font:600 12px/1.4 'Montserrat',sans-serif;color:#6b7280;margin-top:4px}
+    </style>
+</head>
+<body>
+    <!-- Title Page -->
+    <div class="page page-gradient">
+        <div class="layout-hero">
+            <img alt="Sword Health" class="logo" src="https://storage.googleapis.com/sword-health-assets/sword-logo-dark.svg" />
+            <h1 class="title">Higher ROI at a lower cap—measured in your claims</h1>
+            <p class="subtitle">Claims-anchored guarantee and $799 PMPY cap with DPT-led, tablet-based care.</p>
+            <p class="client muted">Prepared for NorthRiver Manufacturing</p>
+            <ul class="bullets" aria-label="Top three takeaways">
+                <li>$799 <span class="unit">PMPY</span> cap; fees at risk</li>
+                <li>100% DPT‑led care + tablet CV (no motion sensors)</li>
+                <li>ROI via DiD on client claims; third‑party audit rights</li>
+            </ul>
+            <p class="title-date">August 21, 2025</p>
+        </div>
+        <div class="footer">
+            <span>Confidential | Prepared for NorthRiver Benefits & Finance Leadership</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 1 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>Why it works: DPT + tablet CV + service guarantees</h2>
+            <hr class="rule" />
+            <ul class="lede-bullets">
+                <li><strong>$799 PMPY cap; fees at risk</strong> → budgetable cost, aligned incentives.</li>
+                <li><strong>100% DPT‑led care + tablet CV</strong> (no motion sensors) → quality at scale.</li>
+                <li><strong>ROI via DiD on client claims</strong> with third‑party audit rights.</li>
+            </ul>
+            <ul class="pillars">
+                <li>✅ <strong>100% DPT-led care</strong> from day one (no coach dilution).</li>
+                <li>✅ <strong>Thrive Pad for every member</strong> (tablet CV; no BYOD gaps).</li>
+                <li>✅ <strong>Real-time rep-level feedback</strong> for precise correction.</li>
+            </ul>
+            <p class="guarantee"><strong>Service guarantee:</strong> If any pillar is missed at agreed SLAs, fees tied to the affected members are refunded.</p>
+            <div class="kpis">
+                <div class="kpi"><span class="kpi-val">3.2×</span><span class="kpi-label">ROI (claims)</span></div>
+                <div class="kpi"><span class="kpi-val">$3,177</span><span class="kpi-label">PMPY savings</span></div>
+                <div class="kpi"><span class="kpi-val">Outcome + Service</span><span class="kpi-label">Guarantees</span></div>
+            </div>
+            <div class="footnote">Sources in appendix; Hinge ROI comparison shown in backup.</div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>Performance Over Promises: Four Guarantees That Change Your P&L</h2>
+            <p>Sword’s four differentiators are not optional features; they are guaranteed pillars that drive savings. This is why our ROI holds up under audit. Risk Strategies Consulting validated Sword’s outcomes with matched-control claims data over 18 months, confirming 3.2× ROI.² Highmark documented –$112 PMPM savings with reduced imaging and surgeries.³ These results are the product of guarantees that lock in the quality of inputs.</p>
+            <table class="data-table mt-2">
+                <thead>
+                    <tr>
+                        <th>Differentiator</th>
+                        <th class="highlight-col">Sword Health Guarantee</th>
+                        <th>Competitor Promise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Clinical Rigor</strong></td>
+                        <td class="highlight-col">Licensed DPTs only, ensuring surgical diversion and guideline adherence.</td>
+                        <td>Partial or delayed PT involvement; often coach-led.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hardware Equity</strong></td>
+                        <td class="highlight-col">Dedicated Thrive Pad for all, eliminating BYOD friction and ensuring quality.</td>
+                        <td>Smartphone-only models with device gaps and variability.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Feedback Quality</strong></td>
+                        <td class="highlight-col">Precision AI correction for safety and adherence.</td>
+                        <td>Coarse "right/wrong" signals with lower precision.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Financial Alignment</strong></td>
+                        <td class="highlight-col">Full Service Guarantee: 100% of fees refunded if pillars or ROI are not delivered.</td>
+                        <td>Partial guarantees tied to engagement, not service quality or net savings.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    
+    
+    <!-- Page 4 (Formerly Page 3, now full-width) -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>The Financial Opportunity: Guaranteed Floor, Meaningful Upside</h2>
+            <p><strong>Baseline:</strong> NorthRiver’s MSK spend is ~$15M annually. That spend is rising, and ~45% is tied to surgery. <strong>Sensitivity:</strong> At 6% enrollment, the guarantee ensures ~$0.4–0.56M net savings; at 8–9%, net savings rise to $1.3–1.7M.</p>
+            <h3 class="text-center mt-2">Illustrative Bridge: From Baseline to Net Savings</h3>
+            <table class="data-table">
+                <tbody>
+                    <tr><td>MSK Baseline Spend</td><td class="text-right">$15,000,000</td></tr>
+                    <tr><td>Gross Medical Savings<br><small>Fewer surgeries, less imaging, optimized utilization</small></td><td class="text-right highlight-col">($1,610,000)</td></tr>
+                    <tr><td>Sword Program Fees<br><small>700 members × $799 PMPY cap</small></td><td class="text-right">+$559,300</td></tr>
+                    <tr><td>Projected Net Spend</td><td class="text-right">$13,949,300</td></tr>
+                    <tr><td>Net Savings (Projected ~2.9x ROI)</td><td class="text-right highlight-col">$1,050,700</td></tr>
+                    <tr><td>Guaranteed Savings Floor (2.0x ROI)</td><td class="text-right highlight-col">$559,300</td></tr>
+                </tbody>
+            </table>
+            <div class="quote-block">
+                <p>You get budget predictability and upside without downside risk. If Sword doesn’t deliver, you don’t pay.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+    
+    <!-- Page 5 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2 class="text-center">Why Commoditized Solutions Miss: They Don’t Guarantee Pillars That Matter</h2>
+            <p class="text-center">Competitors may look similar on the surface, but their models diverge where it counts. Miss any one of these pillars and ROI falters. Sword is the only vendor that guarantees all of them.</p>
+            <div class="layout-four-quad">
+                <div class="info-card">
+                    <div class="icon-container"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"></path></svg></div>
+                    <div><h4 class="label">BYOD Variability</h4><p class="description">Smartphone-only CV introduces inequities—30% of employees’ phones don’t meet specs.⁴ Sword’s Thrive Pad standardizes fidelity for all.</p></div>
+                </div>
+                <div class="info-card">
+                    <div class="icon-container"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 13c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm-2.5 5.5h-1v-1h1v1zm3.5 0h-1v-1h1v1zm-2-3c.83 0 1.5.67 1.5 1.5h-3c0-.83.67-1.5 1.5-1.5zM12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 8c-2.67 0-8 1.34-8 4v2h9.5c-.2-.58-.32-1.2-.32-1.85 0-1.43.58-2.73 1.5-3.65C13.55 14.24 12.8 14 12 14z"></path></svg></div>
+                    <div><h4 class="label">Coach-Led Care</h4><p class="description">Competitors often lead with coaches and escalate to PTs later. Sword guarantees 100% DPT oversight from day one.</p></div>
+                </div>
+                <div class="info-card">
+                    <div class="icon-container"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"></path></svg></div>
+                    <div><h4 class="label">Coarse Feedback</h4><p class="description">“Right/wrong” signals miss subtle errors that impact safety and efficacy. Sword guarantees real-time, angle-level corrections.</p></div>
+                </div>
+                <div class="info-card">
+                    <div class="icon-container"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM13 20.01L4 11V4h7l9 9-7 7.01zM6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8z"></path></svg></div>
+                    <div><h4 class="label">Partial Guarantees</h4><p class="description">Engagement-based fees are not the same as a full service guarantee. Sword puts 100% of fees at risk for performance.</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 6 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>Built End-to-End to Replicate In-Person PT Quality, Guaranteed.</h2>
+            <p>NorthRiver employees deserve clinic-level care without clinic friction. Sword’s Thrive program replicates in-person PT quality, and our guarantee ensures these pillars are never compromised. If they are, you don’t pay. That’s why we can confidently equate our outcomes to in-person PT—and often exceed them on engagement.</p>
+            <div class="layout-two-col mt-2">
+                <div>
+                    <h3>DPT-Led Care from Day One</h3>
+                    <p>Licensed clinicians own the plan of care, adjust progression based on real-time data, and escalate safely. This clinical oversight is the foundation of our model and a core component of our guarantee.</p>
+                </div>
+                <div>
+                    <h3>Thrive Pad Adherence Engine</h3>
+                    <p>Our dedicated tablet with real-time computer vision ensures correct reps, keeps members engaged, and drives the high completion rates necessary for clinical and financial success.</p>
+                </div>
+            </div>
+            <div class="stat-callout mt-2">
+                <p>Peer-reviewed trials show digital PT is non-inferior to clinic PT on pain and function—with <strong>2× the engagement.</strong>⁵</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 7 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>The Foundation: A Clinical-Grade Model That Scales Without Compromise</h2>
+            <p>Sword guarantees care integrity at scale across the full spectrum of member needs. This integrated model reduces fragmentation and allows you to manage the entire MSK and pelvic journey under one contract, one guarantee, and one auditable ROI framework.</p>
+            <div class="layout-four-quad">
+                <div class="text-center">
+                    <h3>Move</h3>
+                    <p>Prevention and injury resilience programs to build a stronger, safer workforce.</p>
+                </div>
+                <div class="text-center">
+                    <h3>Thrive</h3>
+                    <p>Our flagship MSK therapy program, 100% DPT-led with the guaranteed Thrive Pad.</p>
+                </div>
+                <div class="text-center">
+                    <h3>Bloom</h3>
+                    <p>Specialized pelvic health care, led by Pelvic Health DPTs, using the FDA-listed Bloom Pod.</p>
+                </div>
+                <div class="text-center">
+                    <h3>Predict</h3>
+                    <p>Our proprietary AI engine that identifies surgery risk and diverts members to PT-first care.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 8 -->
+    <div class="page">
+        <div class="layout-two-col--centered">
+            <div>
+                <h2>Engagement Drives Savings, and Sword Guarantees the Conditions for It</h2>
+                <p>Engagement is the currency of ROI. Sword consistently achieves <strong>82–94% completion</strong>, compared to industry averages in the low 70s. This isn't by chance; it's because we guarantee the conditions for success:</p>
+                <ul class="feature-list mt-2">
+                    <li><strong>No BYOD Friction:</strong> Every member gets a Thrive Pad, removing a key barrier.</li>
+                    <li><strong>Clinician Accountability:</strong> Members know a licensed DPT is monitoring their progress.</li>
+                    <li><strong>Real-Time Corrections:</strong> Keeps members safe, motivated, and on track to graduate.</li>
+                </ul>
+            </div>
+            <div class="stat-callout">
+                <div class="value">$3,177</div>
+                <div class="label">Gross Medical Savings<br>Per Graduated Member</div>
+                <p class="mt-1">At higher completion, realized savings multiply across your population.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 9 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>Outcome-Based Economics: Full Risk, Full Guarantee</h2>
+            <p>NorthRiver deserves economics that align incentives. Competitors may partially align fees to engagement. Only Sword makes ROI and service delivery 100% risk-free for you.</p>
+            <div class="layout-three-col mt-2">
+                 <div class="info-card">
+                    <div class="icon-container"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c2.16-.43 3.5-1.66 3.5-3.6 0-2.31-1.91-3.46-4.7-4.13z"></path></svg></div>
+                    <div><h4 class="label">Lower, Capped Fees</h4><p class="description">$799 PMPY, all-in. No hidden device, shipping, or consult fees. Provides absolute budget certainty.</p></div>
+                </div>
+                 <div class="info-card">
+                    <div class="icon-container"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></div>
+                    <div><h4 class="label">100% Fees at Risk</h4><p class="description">Our Performance Guarantee is tied to net claims savings, not vanity metrics. If we don't perform, you don't pay.</p></div>
+                </div>
+                <div class="info-card">
+                    <div class="icon-container"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"></path></svg></div>
+                    <div><h4 class="label">Auditable Measurement</h4><p class="description">We measure performance on your claims data, analyzed via DiD with matched controls, with full third-party audit rights.</p></div>
+                </div>
+            </div>
+            <div class="quote-block">
+                <p>Our Service Guarantee is the ultimate backstop: if we miss a pillar (DPT, hardware, precision feedback), we refund fees.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 10 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>Evidence You Can Audit: Validated ROI and Peer-Reviewed Outcomes</h2>
+            <p>When you choose Sword, you don’t take our word for it—you take independent validations, plan outcomes, and peer-reviewed data.</p>
+            <ol class="process-steps mt-2">
+                <li>
+                    <strong>Risk Strategies Consulting:</strong> A matched-control analysis of 18 months of claims data found <strong>3.2× ROI, $3,177 PMPY savings, and ~50% fewer surgeries</strong> for Sword members.²
+                </li>
+                <li>
+                    <strong>Highmark Health:</strong> Documented <strong>–$112 PMPM savings</strong>, driven by lower admissions, imaging, and surgery costs. This success led Highmark to expand Sword to their pelvic health program.³
+                </li>
+                <li>
+                    <strong>Nature Digital Medicine:</strong> A landmark Randomized Controlled Trial (RCT) confirmed Sword's non-inferiority to in-person PT for clinical outcomes, with <strong>2× the engagement.</strong>⁵
+                </li>
+                 <li>
+                    <strong>APTA Endorsement:</strong> The American Physical Therapy Association has issued a call to action for payers to embrace virtual PT guided by licensed PTs, validating our care model.⁶
+                </li>
+            </ol>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 11 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2 class="text-center">What You Get With Sword: Complete Scope, Security, and Guarantees</h2>
+            <p class="text-center">No other MSK vendor offers this breadth of services with this level of accountability.</p>
+            <table class="data-table mt-2">
+                <tbody>
+                    <tr>
+                        <td><strong>Programs Included</strong></td>
+                        <td>Move (Prevention), Thrive (MSK Care), Bloom (Pelvic Health), Predict (Surgery-Risk Interception).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hardware Provided</strong></td>
+                        <td>Thrive Pad and Bloom Pod kits shipped directly to every enrolled member.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Clinical Team</strong></td>
+                        <td>100% licensed Doctors of Physical Therapy and Pelvic Health Specialists.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security & Compliance</strong></td>
+                        <td>HITRUST, SOC 2 Type II, HIPAA, FDA-listed devices.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col"><strong>Guarantees</strong></td>
+                        <td class="highlight-col">100% of fees refunded if service pillars are unmet or financial outcomes are not delivered.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 12 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>Addressing Hinge’s Claims: "Comparable" is Not "Guaranteed"</h2>
+            <table class="data-table mt-2" role="table" aria-label="Claims and guarantees comparison">
+                <thead>
+                    <tr>
+                        <th>Competitor claim</th>
+                        <th>Neutralizing question / Sword guarantee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><em>“Our computer vision is just as good.”</em></td>
+                        <td><strong>Is it guaranteed on standardized hardware?</strong> BYOD variability is a known issue. Sword provides a Thrive Pad for every member to ensure equity and precision.</td>
+                    </tr>
+                    <tr>
+                        <td><em>“We have Physical Therapists, too.”</em></td>
+                        <td><strong>Is clinician involvement guaranteed for every member?</strong> PT involvement is often optional or an escalation. Sword guarantees DPT-led care from day one.</td>
+                    </tr>
+                    <tr>
+                        <td><em>“We price competitively.”</em></td>
+                        <td><strong>How does the math work with a higher cap and lower ROI?</strong> Sword offers a lower cap with outcomes-based guarantees to maximize net savings.</td>
+                    </tr>
+                    <tr>
+                        <td><em>“We also have carrier partnerships.”</em></td>
+                        <td><strong>Are guarantees and ROI diluted through the channel?</strong> Sword supports all plan channels without compromising service guarantees or financial outcomes.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 13 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>The Clear Choice for NorthRiver: Guaranteed Quality, Equity, and ROI</h2>
+            <p>When you cut through the marketing spin, the decision for NorthRiver is a binary choice between a commoditized solution and a guaranteed partner.</p>
+            <div class="layout-two-col mt-2">
+                <div>
+                    <h3 class="text-center">Sword Health</h3>
+                    <ul class="feature-list mt-2">
+                        <li><strong>3.2× ROI</strong> (Claims-Validated)</li>
+                        <li><strong>$799 PMPY Cap</strong> (Lower Cost)</li>
+                        <li><strong>82–94% Completion</strong> (Higher Engagement)</li>
+                        <li><strong>~50% Fewer Surgeries</strong> (Proven Impact)</li>
+                        <li><strong>100% Service & ROI Guarantee</strong></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-center">Hinge Health</h3>
+                     <ul class="feature-list mt-2">
+                        <li><strong>2.4× ROI</strong> (Lower Return)</li>
+                        <li><strong>$995+ PMPY Cap</strong> (Higher Cost)</li>
+                        <li><strong>~73% Completion</strong> (Variable Engagement)</li>
+                        <li><strong>Surgery Diversion Unclear</strong></li>
+                        <li><strong>No Full Service Guarantee</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="header-so-what">For NorthRiver, choosing Sword means guaranteed savings, guaranteed quality, and guaranteed accountability.</p>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 14 -->
+    <div class="page">
+        <div class="layout-hero">
+            <h2>Conclusion: Sword is the Only Responsible Choice</h2>
+            <p class="subtitle mt-2">NorthRiver, you’re considering two vendors. One makes promises; one makes guarantees.</p>
+            <div class="quote-block">
+                <p>Sword is the only partner that delivers higher ROI at a lower cost, with full service guarantees and 100% of fees refunded if our pillars are missed. The choice is clear: more value for less, with zero downside risk.</p>
+            </div>
+            <div class="kpi-card mt-2">
+                <div class="label">Recommended Next Steps</div>
+                <ul class="feature-list mt-1">
+                    <li>Proceed with Sword’s outcome-based contract with its annual cap and claims-based guarantee.</li>
+                    <li>Schedule a methods session with your actuary to review the DiD model and finalize the audit plan.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 15: Decision -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2 class="decision-one-liner">Decision: Choose higher net savings per dollar—guaranteed</h2>
+            <ul class="bullets-large" aria-label="Decision bullets">
+                <li>Outcome-based pricing with a published cap; risk off your P&amp;L.</li>
+                <li>ROI floor (2.0× on fees) with refund/credit mechanics.</li>
+                <li>100% DPT-led care with Thrive Pad tablet CV; no motion sensors.</li>
+                <li>Claims-based DiD measurement and actuary audit rights.</li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 16 -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>Appendix: Quotes & Endorsements Reinforcing Our Guarantees</h2>
+            <div class="layout-two-col mt-2">
+                <div>
+                    <div class="quote-block">
+                        <p>“Sword members have lower overall spend across surgeries, imaging, and ER visits.”</p>
+                        <p class="attribution">— Risk Strategies Consulting Report²</p>
+                    </div>
+                    <div class="quote-block mt-2">
+                        <p>“Improved access, better outcomes, lower costs—Sword delivers the Quintuple Aim.”</p>
+                        <p class="attribution">— Richard Clarke, Highmark Health³</p>
+                    </div>
+                </div>
+                <div>
+                     <div class="quote-block">
+                        <p>“Virtual PT guided by PTs is a call to action for payers.”</p>
+                        <p class="attribution">— Roger Herr, President, APTA⁶</p>
+                    </div>
+                    <div class="quote-block mt-2">
+                        <p>“Sword saved me from surgery in 8 weeks.”</p>
+                        <p class="attribution">— Highmark Member Testimonial</p>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <p>
+                ¹ Hinge Health FY 2024 Claims Analysis (placeholder citation).<br>
+                ² Risk Strategies Consulting, "Sword Health Claims Analysis," 2024 (placeholder citation).<br>
+                ³ Highmark Health & Sword Health Webinar, "The Future of MSK Care," 2024 (placeholder citation).<br>
+                ⁴ Internal analysis of device compatibility for Fortune 500 workforces (placeholder citation).<br>
+                ⁵ Bento, V. et al. "Digital care for musculoskeletal pain: a randomized controlled trial." Nature Digital Medicine, 2022 (placeholder citation).<br>
+                ⁶ American Physical Therapy Association, "The Future of Physical Therapy," 2023 (placeholder citation).
+            </p>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    
+    <!-- Page 16: Strategic Choice - Market Comparison -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>The Strategic Choice: A Market Comparison</h2>
+            <div class="content-grid">
+                <div class="main-content">
+                    <h3>DPT-Led Care vs. Coach-Led Models</h3>
+                    <p>Sword is built on 100% DPT-led care, ensuring expert oversight for every member from day one. Coach-led models used by others dilute clinical rigor and delay PT involvement.</p>
+
+                    <h3 class="mt-1">Outcome Accountability vs. Engagement Pricing</h3>
+                    <p>We tie economics to outcomes on claims with a full Service Guarantee. Others emphasize PEPM/engagement fees that don’t ensure net savings.</p>
+
+                    <h3 class="mt-1">Result: A Clear Leader</h3>
+                    <p>Superior clinical rigor plus full financial accountability place Sword in a unique leadership position for reliable ROI.</p>
+                </div>
+                <div class="sidebar">
+                    <h3>The Sword Advantage</h3>
+                    <div class="metric">
+                        <div class="metric-label"><span>Validated ROI</span><span class="metric-value">3.2×</span></div>
+                        <div class="bar-container"><div class="bar bar-w-100"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label"><span>Hinge Health ROI</span><span class="metric-value">~2.4×</span></div>
+                        <div class="bar-container"><div class="bar bar--muted bar-w-75"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label"><span>Typical Alternative</span><span class="metric-value">~2.0×</span></div>
+                        <div class="bar-container"><div class="bar bar--muted bar-w-63"></div></div>
+                    </div>
+
+                    <h3>Clinical Impact</h3>
+                    <div class="metric">
+                        <div class="metric-label"><span>Members Pain-Free</span><span class="metric-value">67%</span></div>
+                        <div class="bar-container"><div class="bar"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label"><span>Program Completion</span><span class="metric-value">82–94%</span></div>
+                        <div class="bar-container"><div class="bar"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 17: Strategic Choice - Sidebar Layout (Quadrant Chart) -->
+    <div class="page">
+        <div class="content-container">
+            <div class="text-content">
+                <h2 class="h2-accent">The Strategic Choice: A Market Comparison</h2>
+                <p>The MSK market can be evaluated on two axes: clinical rigor and financial accountability. Sword is the only partner that delivers excellence in both.</p>
+                <div class="text-item">
+                    <h3>The Clinical Advantage</h3>
+                    <p>100% DPT-led care with computer vision guidance. Members complete care and achieve pain relief at scale.</p>
+                </div>
+                <div class="text-item">
+                    <h3>The Financial Advantage</h3>
+                    <p>Outcome-based fees, claims-validated 3.2× ROI, and a full Service Guarantee align incentives to net savings.</p>
+                </div>
+            </div>
+            <div>
+                <svg width="100%" height="100%" viewBox="0 0 500 500" role="img" aria-labelledby="quadrant-title">
+                    <title id="quadrant-title">Clinical Rigor vs Financial Accountability Quadrant</title>
+                    <defs>
+                        <style>
+                            .axis-line { stroke: var(--brand-light-gray); stroke-width: 1.5; }
+                            .axis-label { font-size: 11px; font-weight: 600; fill: var(--brand-text-secondary); text-anchor: middle; }
+                            .axis-definition-label { font-size: 9px; font-weight: 600; fill: var(--brand-text-secondary); text-anchor: middle; }
+                            .dot { stroke-width: 2.5; stroke: var(--brand-off-white); }
+                            .dot-label { font-size: 11px; font-weight: 700; }
+                            .roi-label { font-size: 12px; font-weight: 800; }
+                        </style>
+                        <radialGradient id="leader-glow" cx="1" cy="0" r="1">
+                            <stop offset="0%" stop-color="#D1E9FA" />
+                            <stop offset="100%" stop-color="#F0F5FB" />
+                        </radialGradient>
+                    </defs>
+
+                    <rect x="250" y="50" width="200" height="200" fill="url(#leader-glow)" rx="10"/>
+                    <rect x="250" y="50" width="200" height="200" fill="transparent" stroke="var(--brand-blue)" stroke-opacity="0.2" rx="10"/>
+                    <text class="axis-label" x="350" y="80" fill="var(--brand-dark-blue)">Leader Quadrant</text>
+
+                    <line x1="50" y1="250" x2="450" y2="250" class="axis-line"/>
+                    <line x1="250" y1="50" x2="250" y2="450" class="axis-line"/>
+                    <line x1="50" y1="450" x2="450" y2="450" class="axis-line"/>
+                    <line x1="50" y1="450" x2="50" y2="50" class="axis-line"/>
+                    
+                    <text class="axis-label" x="250" y="485">Financial Accountability</text>
+                    <text class="axis-definition-label" x="100" y="465">
+                        <tspan x="100">Fee-for-Service</tspan>
+                        <tspan x="100" dy="1.2em">/ PEPM</tspan>
+                    </text>
+                    <text class="axis-definition-label" x="400" y="465">
+                        <tspan x="400">Outcome-Based</tspan>
+                        <tspan x="400" dy="1.2em">Fees</tspan>
+                    </text>
+
+                    <text class="axis-label" transform="translate(15, 250) rotate(-90)">Clinical Rigor</text>
+                    <text class="axis-definition-label" text-anchor="middle">
+                        <tspan x="30" y="420">Coach-Led</tspan>
+                        <tspan x="30" y="432">/ Automated</tspan>
+                    </text>
+                    <text class="axis-definition-label" text-anchor="middle">
+                        <tspan x="30" y="80">DPT-Led</tspan>
+                        <tspan x="30" y="92">Care</tspan>
+                    </text>
+
+                    <g transform="translate(125, 290)">
+                        <circle class="dot" r="8" fill="#4A7B9D"/>
+                        <text class="dot-label" x="15" y="4" fill="var(--brand-dark-blue)">Hinge Health</text>
+                        <text class="roi-label" x="15" y="20" fill="#4A7B9D">~2.4× ROI</text>
+                    </g>
+                    <g transform="translate(150, 350)">
+                        <circle class="dot" r="7" fill="#5D9CEC"/>
+                        <text class="dot-label" x="14" y="4" fill="var(--brand-dark-blue)">Omada</text>
+                        <text class="roi-label" x="14" y="20" fill="#5D9CEC">~2× ROI</text>
+                    </g>
+                    <g transform="translate(350, 370)">
+                        <circle class="dot" r="6" fill="var(--brand-mid-gray)"/>
+                        <text class="dot-label" x="12" y="4" fill="var(--brand-text-secondary)">Traditional PT</text>
+                    </g>
+                    <g transform="translate(375, 150)">
+                        <circle class="dot" r="14" fill="#4FD1C5"/>
+                        <text class="dot-label" x="22" y="4" fill="var(--brand-text-primary)">Sword Health</text>
+                        <text class="roi-label" x="22" y="22" fill="#4FD1C5">3.2× ROI</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+    <!-- Page 18: Reusable Components Library -->
+    <div class="page">
+        <div class="layout-content-full">
+            <h2>Reusable Components Library</h2>
+            <div class="component-grid mt-1">
+                <!-- Grouped Bar Chart -->
+                <div class="component-block">
+                    <h3>Grouped Bar Chart (example)</h3>
+                    <svg role="img" aria-labelledby="grouped-bars-title" viewBox="0 0 420 220" width="100%" height="220">
+                        <title id="grouped-bars-title">Grouped bar chart for two series across four quarters</title>
+                        <defs>
+                            <style>
+                                .axis { stroke: var(--brand-light-gray); stroke-width: 1; }
+                                .tick { fill: var(--brand-text-secondary); font-size: 10px; text-anchor: middle; }
+                                .label { fill: var(--brand-text-secondary); font-size: 10px; }
+                                .series-a { fill: var(--brand-blue); }
+                                .series-b { fill: #4FD1C5; }
+                            </style>
+                        </defs>
+                        <g transform="translate(40,10)">
+                            <line class="axis" x1="0" y1="180" x2="360" y2="180"/>
+                            <!-- Group 1 -->
+                            <g transform="translate(20,0)">
+                                <rect class="series-a" x="-12" y="80" width="20" height="100" rx="2"/>
+                                <rect class="series-b" x="12" y="100" width="20" height="80" rx="2"/>
+                                <text class="tick" x="0" y="196">Q1</text>
+                            </g>
+                            <!-- Group 2 -->
+                            <g transform="translate(120,0)">
+                                <rect class="series-a" x="-12" y="60" width="20" height="120" rx="2"/>
+                                <rect class="series-b" x="12" y="90" width="20" height="90" rx="2"/>
+                                <text class="tick" x="0" y="196">Q2</text>
+                            </g>
+                            <!-- Group 3 -->
+                            <g transform="translate(220,0)">
+                                <rect class="series-a" x="-12" y="70" width="20" height="110" rx="2"/>
+                                <rect class="series-b" x="12" y="120" width="20" height="60" rx="2"/>
+                                <text class="tick" x="0" y="196">Q3</text>
+                            </g>
+                            <!-- Group 4 -->
+                            <g transform="translate(320,0)">
+                                <rect class="series-a" x="-12" y="40" width="20" height="140" rx="2"/>
+                                <rect class="series-b" x="12" y="70" width="20" height="110" rx="2"/>
+                                <text class="tick" x="0" y="196">Q4</text>
+                            </g>
+                        </g>
+                    </svg>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-swatch swatch-a"></span>Series A</span>
+                        <span class="legend-item"><span class="legend-swatch swatch-b"></span>Series B</span>
+                    </div>
+                </div>
+
+                <!-- Gauge -->
+                <div class="component-block">
+                    <h3>Gauge (example)</h3>
+                    <svg role="img" aria-labelledby="gauge-title" viewBox="0 0 260 160" width="100%" height="160">
+                        <title id="gauge-title">Semi-circle gauge with needle</title>
+                        <defs>
+                            <style>
+                                .gauge-arc-bg { fill: none; stroke: var(--brand-light-gray); stroke-width: 18; stroke-linecap: round; }
+                                .gauge-arc { fill: none; stroke: var(--brand-blue); stroke-width: 18; stroke-linecap: round; }
+                                .gauge-needle { stroke: var(--brand-dark-blue); stroke-width: 3; }
+                                .gauge-center { fill: var(--brand-dark-blue); }
+                                .gauge-label { fill: var(--brand-text-secondary); font-size: 11px; text-anchor: middle; }
+                                .gauge-value { fill: var(--brand-text-primary); font-size: 16px; font-weight: 700; text-anchor: middle; }
+                            </style>
+                        </defs>
+                        <!-- Background arc (180 degrees) -->
+                        <path class="gauge-arc-bg" d="M20,140 A110,110 0 0 1 240,140"/>
+                        <!-- Value arc (~85%) -->
+                        <path class="gauge-arc" d="M20,140 A110,110 0 0 1 220,60"/>
+                        <!-- Needle -->
+                        <line class="gauge-needle" x1="130" y1="140" x2="215" y2="70"/>
+                        <circle class="gauge-center" cx="130" cy="140" r="5"/>
+                        <!-- Labels -->
+                        <text class="gauge-label" x="20" y="152">0%</text>
+                        <text class="gauge-label" x="130" y="152">50%</text>
+                        <text class="gauge-label" x="240" y="152">100%</text>
+                        <text class="gauge-value" x="130" y="120">~85%</text>
+                    </svg>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="component-block">
+                    <h3>Comparison Table (example)</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Capability</th>
+                                <th class="highlight-col">Option A</th>
+                                <th>Option B</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Clinical Oversight</td><td class="highlight-col">Expert-led</td><td>Coach-led</td></tr>
+                            <tr><td>Hardware Model</td><td class="highlight-col">Standardized</td><td>BYOD</td></tr>
+                            <tr><td>Pricing Alignment</td><td class="highlight-col">Outcome-based</td><td>Engagement-based</td></tr>
+                            <tr><td>Member Experience</td><td class="highlight-col">Real-time feedback</td><td>Basic tracking</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span class="page-number"></span>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* --- Typography --- */
+h1 { font: 600 32pt/1.2 var(--font-family-primary); color: var(--brand-text-primary); text-align: center; margin: 0; }
+h2 { font: 700 20pt/1.2 var(--font-family-primary); color: var(--brand-text-primary); padding-bottom: 12px; border-bottom: 2px solid var(--brand-light-gray); margin: 0 0 1.5rem 0; }
+h3 { font: 600 16pt/1.3 var(--font-family-primary); color: var(--brand-text-primary); margin: 0 0 0.75rem 0; }
+p, li { font: 400 12pt/1.725 var(--font-family-primary); color: var(--brand-text-secondary); margin: 0; }
+ul, ol { padding-left: 0; list-style: none; margin: 0; }
+
+.subtitle { font-size: 16pt; font-weight: 500; color: var(--brand-text-secondary); margin-top: 1rem; }
+.header-so-what { text-align: center; font-weight: 600; color: var(--brand-accent-dark-navy); margin-top: 2rem; font-size: 12pt; }
+.h2-accent { border-left: 4px solid var(--brand-blue); padding-left: 0.25in; border-bottom: none; padding-bottom: 0; }
+.fine-print { font-size: 11pt; color: var(--brand-mid-gray); line-height: 1.84; }
+.lead { line-height: 1.65; }
+.font-size-14 { font-size: 14pt; }
+.page-gradient h1 { font-size: 34pt; }
+.page-gradient .subtitle { color: var(--brand-text-secondary); }
+.sub-headline-italic {
+    font-style: italic;
+    color: var(--brand-text-secondary);
+    text-align: center;
+    max-width: 80%;
+    margin: 1rem auto 0 auto;
+}
+

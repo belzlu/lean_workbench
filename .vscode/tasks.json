@@ -1,0 +1,166 @@
+{
+		"$schema": "vscode://schemas/tasks",
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install Playwright (Chromium)",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"python3 -m pip show playwright || (python3 -m pip install playwright && python3 -m playwright install chromium)"
+			],
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Export slides (current file) to PNGs + manifest",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"if [ -z \"${file}\" ]; then echo \"No active file selected\"; exit 1; fi; mkdir -p temp/exports; python3 tools/export_slides.py --input \"${file}\" --output-dir temp/exports --format ${input:exportFormat} --selector \"${input:exportSelector}\" --client \"${input:exportClient}\" --preset \"${input:exportPreset}\" --tags \"${input:exportTags}\" --scale ${input:exportScale}"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"detail": "Exports the active HTML deck into images and a manifest with prompts for format, scale, client, preset, and tags."
+		},
+		{
+			"label": "Generate Ascension deck via one-click pipeline",
+			"type": "shell",
+			"command": "python3 tools/one_click_generate.py --preset ascension --output temp/ascension_case_deck.html --pages 10 --client \"Ascension\"",
+			"args": [],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Generate Ascension deck via one-click pipeline (retry)",
+			"type": "shell",
+			"command": "python3 tools/one_click_generate.py --preset ascension --output temp/ascension_case_deck.html --pages 10 --client \"Ascension\"",
+			"args": [],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Install Playwright and rerun audit",
+			"type": "shell",
+			"command": "python3 -m pip show playwright || (python3 -m pip install playwright && python3 -m playwright install chromium)",
+			"args": [],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Generate Ascension Narrative deck",
+			"type": "shell",
+			"command": "python3 tools/one_click_generate.py --preset ascension_narrative --output temp/ascension_narrative_deck.html --pages 11 --client \"Ascension\"",
+			"args": [],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Regenerate narrative after overflow fix",
+			"type": "shell",
+			"command": "python3 tools/one_click_generate.py --preset ascension_narrative --output temp/ascension_narrative_deck.html --pages 11 --client \"Ascension\"",
+			"args": [],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Regenerate narrative deck and re-audit",
+			"type": "shell",
+			"command": "python3 tools/one_click_generate.py --preset ascension_narrative --output temp/ascension_narrative_deck.html --pages 11 --client \"Ascension\"",
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Rebuild narrative deck after layout width tweak",
+			"type": "shell",
+			"command": "python3 tools/one_click_generate.py --preset ascension_narrative --output temp/ascension_narrative_deck.html --pages 11 --client \"Ascension\"",
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Rebuild after KPI grid CSS tweak",
+			"type": "shell",
+			"command": "python3 tools/one_click_generate.py --preset ascension_narrative --output temp/ascension_narrative_deck.html --pages 11 --client \"Ascension\"",
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Open Current Deck in Chrome & Print",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"if [ -z \"${file}\" ]; then echo \"No active file selected\"; exit 1; fi; echo \"Opening ${file} in Chrome...\"; open -a \"Google Chrome\" \"${file}\";"
+			],
+			"problemMatcher": [],
+			"group": "none",
+			"detail": "Opens the currently active editor file in Google Chrome; use Cmd+P to print."
+		},
+		{
+			"label": "Open Current Deck in Chrome & Auto-Print (macOS)",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"if [ -z \"${file}\" ]; then echo \"No active file selected\"; exit 1; fi; open -a 'Google Chrome' '${file}'; osascript -e 'delay 0.8' -e 'tell application \\\"System Events\\\" to keystroke \\\"p\\\" using command down'"
+			],
+			"problemMatcher": [],
+			"group": "none",
+			"detail": "Opens current HTML deck in Chrome and automatically triggers the print dialog (macOS only)."
+		},
+		{
+			"label": "Export slides (interactive)",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"python3 tools/export_slides_interactive.py"
+			],
+			"group": "build",
+			"problemMatcher": []
+		}
+	],
+	"inputs": [
+		{
+			"id": "exportFormat",
+			"type": "pickString",
+			"description": "Export format",
+			"options": ["png", "pdf"],
+			"default": "png"
+		},
+		{
+			"id": "exportScale",
+			"type": "pickString",
+			"description": "Export scale (rendering quality)",
+			"options": ["1", "2", "3"],
+			"default": "2"
+		},
+		{
+			"id": "exportSelector",
+			"type": "pickString",
+			"description": "Slide root selector",
+			"options": [".slide-deck-page,.page", ".page", ".slide-deck-page"],
+			"default": ".slide-deck-page,.page"
+		},
+		{
+			"id": "exportClient",
+			"type": "promptString",
+			"description": "Client name (for manifest tagging)",
+			"default": "Unknown"
+		},
+		{
+			"id": "exportPreset",
+			"type": "promptString",
+			"description": "Preset label (for manifest tagging)",
+			"default": "Unknown"
+		},
+		{
+			"id": "exportTags",
+			"type": "promptString",
+			"description": "Tags (comma-separated)",
+			"default": "LLM,Review"
+		}
+	]
+}

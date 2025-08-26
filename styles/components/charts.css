@@ -1,0 +1,28 @@
+/* Charts - shared */
+.axis line,.axis path{stroke:var(--color-gray-300);stroke-width:1}
+.axis-label{font-size:10pt;font-weight:600;fill:var(--color-ink-700)}
+.bar-blue{fill:var(--color-primary-500)}
+.bar-coral{fill:var(--color-coral-500)}
+.bar-gray{fill:var(--color-gray-300)}
+.line-blue{stroke:var(--color-primary-500);stroke-width:2.5;fill:none}
+.line-coral{stroke:var(--color-coral-500);stroke-width:2.5;fill:none}
+.waterfall-pos{fill:var(--color-primary-500)}
+.waterfall-neg{fill:var(--color-coral-500)}
+.waterfall-total{fill:var(--color-ink-700)}
+.gauge-bg{stroke:var(--color-gray-300);stroke-width:18;fill:none}
+.gauge-val{stroke:var(--color-primary-500);stroke-width:18;fill:none;stroke-linecap:round}
+
+/* Quadrant chart */
+.quadrant-chart .mq-axis-line{stroke:var(--color-gray-300);stroke-width:1.5}
+.quadrant-chart .mq-axis-label{font-size:10pt;font-weight:600;fill:var(--color-ink-700);text-anchor:middle}
+.quadrant-chart .mq-dot{stroke-width:2.5;stroke:var(--color-white)}
+.quadrant-chart .mq-dot-label{font-size:10pt;font-weight:700;fill:var(--color-ink-900)}
+.quadrant-chart .mq-roi-label{font-size:11pt;font-weight:800;fill:var(--color-primary-500)}
+.quadrant-chart .mq-dot-label.mq-sword{font-size:14pt;font-weight:900}
+.quadrant-chart .mq-roi-label.mq-sword{font-size:12pt;font-weight:900;fill:var(--color-primary-500)}
+.quadrant-chart .price-pill{fill:#fff;stroke:var(--color-gray-300);stroke-width:1}
+.quadrant-chart .price-pill.sword{fill:var(--color-primary-50);stroke:var(--color-primary-500)}
+.quadrant-chart .price-pill.hinge{fill:#fff;stroke:var(--color-gray-300)}
+.quadrant-chart .mq-pill-text{font-size:10pt;font-weight:700;fill:var(--color-ink-900)}
+.quadrant-chart .mq-pill-text.sword{fill:var(--color-primary-800)}
+.quadrant-chart .mq-pill-text.hinge{fill:var(--color-ink-700)}
