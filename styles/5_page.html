@@ -1,0 +1,206 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sword Health vs. Hinge Health: A CFO-First ROI Analysis</title>
+    <style>
+        :root {
+            --brand-text-primary: #1F222C;
+            --brand-text-secondary: #4D4D4D;
+            --brand-blue: #5D9CEC;
+            --brand-light-gray: #E7EAF0;
+            --brand-page-bg: #FBF9F7;
+            --brand-coral: #F76B6A;
+            --white: #FFFFFF;
+        }
+        body { font-family: 'Montserrat', sans-serif; background-color: #F0F2F5; color: var(--brand-text-secondary); font-size: 11pt; line-height: 1.5; }
+        .page {
+            background: var(--brand-page-bg);
+            width: 8.5in;
+            height: 11in;
+            margin: 20px auto;
+            padding: 0.75in;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        h1, h2, h3, h4 { color: var(--brand-text-primary); font-weight: 600; margin-top: 0; }
+        h1 { font-size: 26pt; line-height: 1.2; margin-bottom: 0.25in; }
+        h2 { font-size: 17pt; line-height: 1.3; border-bottom: 2px solid var(--brand-light-gray); padding-bottom: 0.1in; margin-bottom: 0.3in; }
+        h3 { font-size: 13pt; margin-bottom: 0.15in; color: var(--brand-blue); }
+        ul { padding-left: 20px; margin-bottom: 0.2in; }
+        li { margin-bottom: 0.1in; }
+        .layout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5in; align-items: start; }
+        .layout-sidebar-right { display: grid; grid-template-columns: 2fr 1fr; gap: 0.5in; }
+        .layout-sidebar-left { display: grid; grid-template-columns: 1fr 2fr; gap: 0.5in; }
+        .layout-content-full { width: 100%; }
+        .slide-gradient { background: linear-gradient(135deg, var(--brand-page-bg) 0%, #EBF8FF 100%); }
+        .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2in; background-color: #FFFFFF; padding: 0.3in; border-radius: 8px; border: 1px solid var(--brand-light-gray); }
+        .kpi-card { text-align: center; }
+        .kpi-card .value { font-size: 24pt; font-weight: 700; color: var(--brand-blue); }
+        .kpi-card .label { font-size: 9pt; color: var(--brand-text-secondary); margin-top: 5px; }
+        .table-comparison { width: 100%; border-collapse: collapse; margin-top: 0.3in; }
+        .table-comparison th, .table-comparison td { border: 1px solid var(--brand-light-gray); padding: 0.2in; text-align: left; font-size: 10pt; }
+        .table-comparison th { background-color: #F8FAFC; font-weight: 600; }
+        .table-comparison td strong { color: var(--brand-text-primary); }
+        .process-steps { list-style: none; padding-left: 0; }
+        .process-steps li { position: relative; padding-left: 30px; margin-bottom: 0.2in; }
+        .process-steps li::before { content: counter(step-counter); counter-increment: step-counter; position: absolute; left: 0; top: 0; width: 24px; height: 24px; background-color: var(--brand-blue); color: white; border-radius: 50%; text-align: center; line-height: 24px; font-size: 10pt; font-weight: bold; }
+        .stat-callout { text-align: center; padding: 0.5in; background-color: #F8FAFC; border-radius: 8px; }
+        .stat-callout .value { font-size: 36pt; font-weight: 700; color: var(--brand-blue); }
+        .stat-callout .label { font-size: 11pt; color: var(--brand-text-secondary); margin-top: 0.1in; }
+        .footer { position: absolute; bottom: 0.5in; left: 0.75in; font-size: 9pt; color: var(--brand-text-secondary); }
+    </style>
+</head>
+<body>
+
+<div class="page layout-sidebar-right">
+    <main>
+        <h2>Sword delivers a higher, more predictable ROI by addressing the root causes of MSK cost</h2>
+        <p>This analysis provides a CFO-first, CHRO-friendly business case comparing Sword Health's Return on Investment (ROI) against Hinge Health. The core conclusion is clear: Sword's clinical model and technology deliver superior, auditable financial returns by focusing on the primary drivers of musculoskeletal (MSK) spend.</p>
+        <ul>
+            <li><strong>Clinically-Driven Savings:</strong> Sword's model, staffed 100% by Doctors of Physical Therapy (DPTs), is designed to reduce high-cost procedures like surgery and imaging, generating validated savings from claims data.</li>
+            <li><strong>Guaranteed Performance:</strong> We transfer financial risk from your P&L to ours. Fees are tied to measurable outcomes, ensuring a predictable and positive return.</li>
+            <li><strong>Superior Engagement:</strong> Our dedicated hardware, the Thrive Pad, eliminates technology barriers and drives higher adherence than bring your own device (BYOD) models, which is the approach Hinge uses. This ensures more members complete their care, maximizing savings.</li>
+        </ul>
+    </main>
+    <aside>
+        <h3>Key Financial Levers</h3>
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="value">3.2x</div>
+                <div class="label"><strong>Illustrative</strong> Validated ROI</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">+28%</div>
+                <div class="label"><strong>Illustrative</strong> ROI vs. Hinge</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">60%</div>
+                <div class="label"><strong>Illustrative</strong> Surgery Avoidance</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">100%</div>
+                <div class="label">Fees At-Risk</div>
+            </div>
+        </div>
+    </aside>
+    <div class="footer">Sword Health Confidential | 1</div>
+</div>
+
+<div class="page layout-two-col">
+    <main>
+        <h2>Deconstructing the ROI Advantage: How Sword Creates More Value</h2>
+        <p>Sword's superior ROI is not arbitrary; it's the direct result of a model designed to systematically reduce high-cost MSK care events. By focusing on surgery avoidance and conservative care, we generate more significant gross savings for every dollar invested compared to Hinge.</p>
+        <ul>
+            <li><strong>Surgery Avoidance:</strong> This is the single largest lever. By pairing members with DPTs, we reduce surgical intent, avoiding claims that can exceed $50,000.</li>
+            <li><strong>Reduced Utilization:</strong> Higher engagement with effective care reduces unnecessary imaging, specialist visits, and prescriptions for medication.</li>
+            <li><strong>Productivity Gains:</strong> Faster, more effective recovery translates to fewer lost workdays and higher productivity, an important value lever for CHROs.</li>
+        </ul>
+    </main>
+    <aside>
+        <h3>Illustrative Savings Waterfall</h3>
+        <svg class="chart-waterfall" width="100%" height="300" aria-label="Waterfall chart showing savings breakdown" role="img">
+            <rect x="20" y="250" width="50" height="0" fill="var(--brand-blue)"></rect>
+            <text x="45" y="270" text-anchor="middle" font-size="10">Baseline</text>
+            <rect x="100" y="150" width="50" height="100" fill="#4FD1C5"></rect>
+            <text x="125" y="140" text-anchor="middle" font-size="10">+ Surgery Avoidance</text>
+            <rect x="180" y="100" width="50" height="50" fill="#4FD1C5"></rect>
+            <text x="205" y="90" text-anchor="middle" font-size="10">+ PT Substitution</text>
+            <rect x="260" y="120" width="50" height="20" fill="var(--brand-coral)"></rect>
+            <text x="285" y="110" text-anchor="middle" font-size="10">- Program Fees</text>
+            <rect x="340" y="100" width="50" height="150" fill="var(--brand-blue)"></rect>
+            <text x="365" y="90" text-anchor="middle" font-size="10">Net Savings</text>
+            <line x1="20" y1="250" x2="410" y2="250" stroke="#ccc" />
+        </svg>
+        <p style="font-size:9pt; text-align:center; color: var(--brand-text-secondary);">Chart is for **illustrative** structural purposes only.</p>
+    </aside>
+    <div class="footer">Sword Health Confidential | 2</div>
+</div>
+
+<div class="page layout-content-full">
+    <h2>Clinical Model Drives Financial Outcomes</h2>
+    <p>The financial results are a direct consequence of our differentiated clinical model. Unlike Hinge, which often relies on health coaches as a first line, Sword guarantees that 100% of members are guided by a licensed Doctor of Physical Therapy. This clinical rigor is the engine of our superior ROI.</p>
+    <table class="table-comparison">
+        <thead>
+            <tr>
+                <th>Dimension</th>
+                <th>Sword Health</th>
+                <th>Hinge Health (Competitor)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Primary Care Provider</strong></td>
+                <td><strong>100% Doctor of Physical Therapy (DPT)</strong></td>
+                <td>Health Coaches, with PTs as an escalation path</td>
+            </tr>
+            <tr>
+                <td><strong>Technology</strong></td>
+                <td><strong>Thrive Pad (Tablet with Computer Vision) for all members.</strong> We do not use motion sensors.</td>
+                <td>Bring-Your-Own-Device (BYOD) smartphone app with motion sensors</td>
+            </tr>
+            <tr>
+                <td><strong>ROI Measurement</strong></td>
+                <td><strong>Claims-anchored,</strong> independently validated with full audit rights.</td>
+                <td>Often relies on proxy metrics; less transparency.</td>
+            </tr>
+            <tr>
+                <td><strong>Programs</strong></td>
+                <td>Integrated suites: <strong>Move</strong> (Prevention), <strong>Thrive</strong> (Core MSK), <strong>Bloom</strong> (Pelvic Health). The Bloom Pod is our device for pelvic health.</td>
+                <td>Separate programs for different conditions.</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="footer">Sword Health Confidential | 3</div>
+</div>
+
+<div class="page layout-sidebar-left">
+    <aside>
+        <h3>Engagement & Adherence Multiplier</h3>
+        <svg class="chart-bar-vertical" width="100%" height="300" aria-label="Bar chart comparing engagement rates" role="img">
+            <rect x="50" y="100" width="60" height="150" fill="var(--brand-blue)"></rect>
+            <text x="80" y="90" text-anchor="middle" font-weight="bold">82%</text>
+            <text x="80" y="270" text-anchor="middle" font-size="12">Sword</text>
+            <rect x="150" y="150" width="60" height="100" fill="var(--brand-light-gray)"></rect>
+            <text x="180" y="140" text-anchor="middle" font-weight="bold">73%</text>
+            <text x="180" y="270" text-anchor="middle" font-size="12">Hinge</text>
+            <line x1="20" y1="250" x2="250" y2="250" stroke="#ccc" />
+        </svg>
+         <p style="font-size:9pt; text-align:center; color: var(--brand-text-secondary);">**Illustrative** data based on public information.</p>
+    </aside>
+    <main>
+        <h2>Superior Technology Drives Higher Adherence and Better Outcomes</h2>
+        <p>MSK savings are only realized when members complete their care plans. Sword's use of a dedicated tablet, the Thrive Pad, removes critical barriers to entry and use, resulting in industry-leading adherence and completion rates.</p>
+        <ul>
+            <li><strong>Equity and Access:</strong> Providing hardware ensures every employee, regardless of their personal device or tech literacy, has the same high-quality experience. This is a key advantage over the bring your own device (BYOD) model.</li>
+            <li><strong>Precision and Safety:</strong> The Thrive Pad's computer vision provides real-time, corrective feedback, ensuring exercises are performed safely and effectively, replicating an in-person session with a physical therapist.</li>
+            <li><strong>Fewer Drop-offs:</strong> A simplified, dedicated experience leads to fewer members abandoning the program, which means more members reach their goals and more savings are generated for your organization.</li>
+        </ul>
+    </main>
+    <div class="footer">Sword Health Confidential | 4</div>
+</div>
+
+<div class="page slide-gradient">
+    <div class="layout-content-full" style="text-align:center; margin: auto;">
+        <h2>The Guaranteed Financial Partnership</h2>
+        <p>Ultimately, the decision comes down to which partner offers a more certain, auditable, and impactful financial outcome. Sword's model is designed to provide complete confidence for a CFO.</p>
+        <div class="stat-callout" style="margin-top: 0.5in;">
+            <div class="value">+$400K</div>
+            <div class="label"><strong>Illustrative</strong> Incremental Net Savings vs. Hinge (Year 1)</div>
+        </div>
+        <ol class="process-steps" style="text-align: left; max-width: 80%; margin: 0.5in auto;">
+            <li><strong>Transparent ROI:</strong> We measure success on your medical and pharmacy claims with full audit rights for your actuary.</li>
+            <li><strong>Fees At-Risk:</strong> Our fees are 100% at risk, tied directly to the net claims impact we deliver. No savings, no fees.</li>
+            <li><strong>Predictable Cost:</strong> Our per-participant pricing is capped, protecting your total cost of ownership and ensuring budget predictability.</li>
+        </ol>
+    </div>
+    <div class="footer">Sword Health Confidential | 5</div>
+</div>
+
+</body>
+</html>
+```

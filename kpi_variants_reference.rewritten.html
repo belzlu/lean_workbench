@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KPI Tile Variants Reference</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --brand-blue:#5993ea; --brand-dark-blue:#1f222c; --brand-light-blue-bg:#f0f5fb; --brand-accent-red:#FF8383; --brand-secondary-yellow:#FFD166; --brand-light-gray:#E7EAF0; --brand-off-white:#FFFDFB; --brand-mid-gray:#A0AEC0; --brand-dark-gray:#4d4d4d; --brand-text-primary:#1f222c; --brand-text-secondary:#6B7280; --font-family-primary:'Montserrat',Arial,sans-serif; }
+    body { margin:0; font-family:var(--font-family-primary); background:#fbf9f7; color:var(--brand-text-primary); -webkit-font-smoothing:antialiased; }
+    header { padding:40px 56px 8px; }
+    h1 { font:600 30pt/1.15 var(--font-family-primary); margin:0 0 4px; letter-spacing:-.5px; }
+    h1 span { font-weight:400; font-size:60%; letter-spacing:0; color:var(--brand-mid-gray); margin-left:8px; }
+    p.lead { font:400 12pt/1.5 var(--font-family-primary); margin:0 0 28px; max-width:860px; color:var(--brand-text-secondary); }
+    main { padding:0 56px 70px; }
+    section { margin:0 0 70px; }
+    section h2 { font:600 18pt/1.2 var(--font-family-primary); margin:0 0 12px; color:var(--brand-dark-blue); }
+    section h3 { font:600 12pt/1.2 var(--font-family-primary); margin:40px 0 12px; letter-spacing:.5px; text-transform:uppercase; color:var(--brand-mid-gray); }
+    .grid { display:flex; flex-wrap:wrap; gap:0.6in; align-items:flex-start; }
+    .grid.tight { gap:0.35in; }
+    .kpi { width:1.9in; min-height:1.05in; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:relative; background:#fff; }
+    .kpi .value { font:600 22pt/1.05 var(--font-family-primary); letter-spacing:-0.5px; }
+    .kpi .value .unit { font-size:14pt; }
+    .kpi .label { font:600 9.5pt/1.3 var(--font-family-primary); color:var(--brand-text-secondary); margin-top:6px; padding:0 6px; }
+    .kpi--outline { border:1px solid var(--brand-light-gray); border-radius:10px; }
+    .kpi--outline .value { color:var(--brand-blue); }
+    .kpi--raised { background:#fff; border:1px solid rgba(0,0,0,0.04); border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,0.06), 0 4px 10px -2px rgba(0,0,0,0.06); }
+    .kpi--raised .value { color:var(--brand-dark-blue); }
+    .kpi--raised-strong { background:#fff; border:1px solid rgba(0,0,0,0.05); border-radius:16px; box-shadow:0 2px 4px rgba(0,0,0,0.08), 0 6px 16px -4px rgba(0,0,0,0.10); }
+    .kpi--raised-strong .value { color:var(--brand-dark-blue); }
+    .kpi--stripe { border:1px solid var(--brand-light-gray); border-radius:12px; padding-top:0.35in; }
+    .kpi--stripe:before { content:""; position:absolute; left:0; top:0; right:0; height:6px; background:linear-gradient(90deg,var(--brand-blue), var(--brand-accent-red)); border-top-left-radius:12px; border-top-right-radius:12px; }
+    .kpi--stripe .value { color:var(--brand-blue); }
+    .kpi--gradient { background:linear-gradient(135deg,var(--brand-blue) 0%, #6ea3ec 55%, #8cb6f1 100%); border:1px solid #4f84d3; border-radius:14px; }
+    .kpi--gradient .value { color:#fff; text-shadow:0 1px 2px rgba(0,0,0,0.25); }
+    .kpi--gradient .label { color:rgba(255,255,255,0.85); }
+    .kpi--gradient-soft { background:linear-gradient(135deg,#ffffff 0%, #e4eef9 60%, #d4e5f6 100%); border:1px solid #d1e1f2; border-radius:14px; }
+    .kpi--gradient-soft .value { color:var(--brand-blue); }
+    .kpi--pill { min-height:0.95in; background:var(--brand-light-blue-bg); border:1px solid #d5e4f4; border-radius:40px; }
+    .kpi--pill .value { color:var(--brand-dark-blue); font-size:20pt; }
+    .kpi--leftbar { border:1px solid var(--brand-light-gray); border-left:6px solid var(--brand-blue); border-radius:10px; align-items:flex-start; padding-left:0.35in; }
+    .kpi--leftbar .value { color:var(--brand-blue); }
+    .kpi--leftbar .label { text-align:left; width:100%; padding:0; }
+    .kpi--ghost { background:rgba(255,255,255,0.65); border:1px solid rgba(89,147,234,0.25); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border-radius:14px; }
+    .kpi--ghost .value { color:var(--brand-blue); }
+    .kpi--ring { width:1.5in; min-height:1.5in; border-radius:50%; background:#fff; border:2px solid var(--brand-light-gray); }
+    .kpi--ring .value { font-size:21pt; color:var(--brand-dark-blue); }
+    .kpi--ring .label { font-size:9pt; }
+    .kpi--ring-accent { border-color:var(--brand-blue); }
+    .kpi--ring-warn { border-color:var(--brand-accent-red); }
+    .kpi--small { width:1.55in; min-height:0.9in; }
+    .kpi--small .value { font-size:19pt; }
+    .kpi--small .value .unit { font-size:12pt; }
+    .kpi--small .label { font-size:8.5pt; }
+    .kpi--small.kpi--pill .value { font-size:18pt; }
+    .kpi--stripe.kpi--small { padding-top:0.3in; }
+    .kpi--leftbar.kpi--small { padding-left:0.28in; }
+    .note { background:#fff; border:1px solid var(--brand-light-gray); padding:14px 18px; border-radius:10px; font:500 9.5pt/1.5 var(--font-family-primary); color:var(--brand-text-secondary); max-width:780px; }
+    code { background:rgba(0,0,0,0.05); padding:2px 6px; border-radius:4px; font-size:90%; }
+    footer { padding:24px 56px 40px; font:500 8.5pt/1.4 var(--font-family-primary); color:var(--brand-mid-gray); border-top:1px solid var(--brand-light-gray); background:#fff; }
+    a { color:var(--brand-blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .roi-context { margin-top:30px; }
+    .roi-scale { display:flex; gap:16px; align-items:flex-end; margin-top:14px; }
+    .roi-bar { width:120px; border-radius:10px 10px 0 0; position:relative; display:flex; align-items:flex-end; justify-content:center; font:600 11pt/1 var(--font-family-primary); color:#fff; }
+    .roi-bar span { transform:rotate(-90deg); display:inline-block; font:600 9pt/1 var(--font-family-primary); letter-spacing:.5px; text-transform:uppercase; position:absolute; top:8px; left:8px; opacity:.65; }
+    .roi-hinge { height: (2.4 / 3.5 * 220px); }
+    /* We'll compute heights inline via style attribute to avoid calc in CSS for readability */
+  /* Inline style replacements */
+  .list-compact { margin:8px 0 12px 20px; padding:0; line-height:1.4; }
+  .roi-wrapper { margin-top:28px; max-width:640px; }
+  .mt0 { margin-top:0; }
+  .roi-bar-hinge { background:var(--brand-light-gray); height:150px; }
+  .roi-bar-sword { background:var(--brand-blue); height:185px; }
+  .roi-bar-ceiling { background:#d9edf9; height:220px; color:var(--brand-dark-blue); }
+  .pad-bar-label { padding:6px 0 10px; }
+  .roi-footnote { font:500 8.5pt/1.4 var(--font-family-primary); color:var(--brand-text-secondary); margin:10px 0 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KPI Tile Variants <span>Reference</span></h1>
+    <p class="lead">Canonical showcase of supported KPI tile presentation styles. Copy/paste classes into proposal pages or generator templates. Choose based on density, emphasis, or thematic framing. All variants class-driven (no inline styles) for audit compliance.</p>
+  </header>
+  <main>
+    <section id="standard">
+      <h2>Set 1: Standard Tile Forms</h2>
+      <div class="grid">
+        <div id="kpi-standard-enrollment" class="kpi kpi--outline"><div class="value">75<span class="unit">%</span></div><div class="label">Enrollment</div></div>
+        <div id="kpi-standard-completion-rate" class="kpi kpi--raised"><div class="value">80<span class="unit">%</span></div><div class="label">Completion Rate</div></div>
+        <div id="kpi-standard-surgery-avoidance" class="kpi kpi--stripe"><div class="value">13<span class="unit">%</span></div><div class="label">Surgery Avoidance</div></div>
+        <div id="kpi-standard-roi-multiplier" class="kpi kpi--pill"><div class="value">3.4<span class="unit">x</span></div><div class="label">ROI Multiplier</div></div>
+        <div id="kpi-standard-pt-visits-avoided" class="kpi kpi--leftbar"><div class="value">2.2</div><div class="label">PT Visits Avoided</div></div>
+        <div id="kpi-standard-member-satisfaction" class="kpi kpi--ghost"><div class="value">92<span class="unit">%</span></div><div class="label">Member Satisfaction</div></div>
+      </div>
+    </section>
+
+    <section id="shapes">
+      <h2>Set 2: Alternative Shapes</h2>
+      <div class="grid">
+        <div id="kpi-shapes-enrollment" class="kpi kpi--ring"><div class="value">75<span class="unit">%</span></div><div class="label">Enrollment</div></div>
+        <div id="kpi-shapes-completion" class="kpi kpi--ring kpi--ring-accent"><div class="value">80<span class="unit">%</span></div><div class="label">Completion</div></div>
+        <div id="kpi-shapes-avoidance" class="kpi kpi--ring kpi--ring-warn"><div class="value">13<span class="unit">%</span></div><div class="label">Avoidance</div></div>
+      </div>
+    </section>
+
+    <section id="density">
+      <h2>Set 3: Density Test (Compact)</h2>
+      <p class="note">Use these when more than six metrics must fit in a single viewport; font sizes reduced, padding tightened, structural hierarchy preserved.</p>
+      <div class="grid tight">
+        <div id="kpi-density-enrollment" class="kpi kpi--outline kpi--small"><div class="value">75<span class="unit">%</span></div><div class="label">Enrollment</div></div>
+        <div id="kpi-density-completion" class="kpi kpi--raised kpi--small"><div class="value">80<span class="unit">%</span></div><div class="label">Completion</div></div>
+        <div id="kpi-density-avoidance" class="kpi kpi--stripe kpi--small"><div class="value">13<span class="unit">%</span></div><div class="label">Avoidance</div></div>
+        <div id="kpi-density-roi" class="kpi kpi--pill kpi--small"><div class="value">3.4<span class="unit">x</span></div><div class="label">ROI</div></div>
+        <div id="kpi-density-pt-visits" class="kpi kpi--leftbar kpi--small"><div class="value">2.2</div><div class="label">PT Visits</div></div>
+      </div>
+    </section>
+
+    <section id="gradient">
+      <h2>Set 4: Gradient / Elevated</h2>
+      <p class="note">Brand-forward gradients & elevated shadow. Use sparingly to spotlight marquee metrics (e.g., ROI, completion). Ensure sufficient contrast when exporting to PDF.</p>
+      <div class="grid">
+        <div id="kpi-gradient-completion-rate" class="kpi kpi--gradient"><div class="value">80<span class="unit">%</span></div><div class="label">Completion Rate</div></div>
+        <div id="kpi-gradient-enrollment" class="kpi kpi--gradient-soft"><div class="value">75<span class="unit">%</span></div><div class="label">Enrollment</div></div>
+        <div id="kpi-gradient-surgery-avoidance" class="kpi kpi--raised-strong"><div class="value">13<span class="unit">%</span></div><div class="label">Surgery Avoidance</div></div>
+        <div id="kpi-gradient-roi" class="kpi kpi--gradient kpi--small"><div class="value">3.4<span class="unit">x</span></div><div class="label">ROI</div></div>
+      </div>
+    </section>
+
+    <section id="roi-context">
+      <h2>ROI Context & Source Notes</h2>
+      <div class="note roi-context">
+        <strong>Sources:</strong>
+  <ul class="list-compact">
+          <li>Hinge Health Q2 2025 investor results: reported 2.4× ROI.</li>
+          <li>Omada Health MSK program public site (Q2 2025): ~\$1,250 per-member savings claim.</li>
+        </ul>
+        Display scale normalized to a 3.5× ceiling for consistent visual comparisons. Sword ROI shown is client-specific (example 3.0× projected / 2.0× contractual floor). When integrating into a deck, always footnote methodology (claims-based PSM DiD vs. proxy) and cite date of retrieval for third-party values.
+      </div>
+      <div class="roi-wrapper">
+        <h3 class="mt0">Illustrative ROI Scale (Normalized)</h3>
+        <div class="roi-scale">
+          <div class="roi-bar roi-bar-hinge" aria-label="Hinge ROI 2.4x"><span>Hinge 2.4×</span><div class="pad-bar-label">2.4×</div></div>
+          <div class="roi-bar roi-bar-sword" aria-label="Sword ROI 3.0x"><span>Sword 3.0×</span><div class="pad-bar-label">3.0×</div></div>
+          <div class="roi-bar roi-bar-ceiling" aria-label="Scale Ceiling 3.5x"><span>Ceiling 3.5×</span><div class="pad-bar-label">3.5×</div></div>
+        </div>
+        <p class="roi-footnote">Heights proportional to ratio / 3.5 ceiling. Replace Sword bar with realized client ROI when available.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    KPI Variant Reference • Generated for internal design/system reuse • Update sources quarterly or when external claims change.
+  </footer>
+</body>
+</html>

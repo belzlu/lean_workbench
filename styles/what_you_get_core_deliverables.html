@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What You Get — Core Deliverables (Component)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --brand-primary: #5D9CEC; /* sword-blue-500 */
+      --brand-accent: #F76B6A;  /* sword-coral-500 */
+      --brand-text: #1F222C;    /* sword-ink-900 */
+      --brand-text-secondary: #4A5568; /* sword-ink-700 */
+      --brand-surface: #FFFFFF;
+      --brand-surface-alt: #F7FAFC; /* sword-gray-50 */
+      --brand-border: #E2E8F0;  /* sword-gray-200 */
+      --font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body { margin: 0; padding: 0; background: var(--brand-surface-alt); font-family: var(--font); }
+
+    .slide-deck-page {
+      box-sizing: border-box;
+      width: 10in;
+      height: 5.625in;
+      margin: 0.25in auto;
+      background: var(--brand-surface);
+      color: var(--brand-text);
+      padding: 0.5in;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25in;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    h1 { font: 800 28px/1.15 var(--font); margin: 0; }
+    h2 { font: 700 18px/1.2 var(--font); margin: 0; color: var(--brand-text-secondary); }
+    p, li { font: 400 14px/1.55 var(--font); margin: 0; }
+
+    .subtitle { font: 600 12px/1.4 var(--font); color: var(--brand-text-secondary); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4in; align-items: start; }
+
+    /* Numbered list with circular badges */
+    .num-list { list-style: none; padding: 0; margin: 0; counter-reset: num; display: grid; gap: 12px; }
+    .num-item { position: relative; padding-left: 34px; }
+    .num-item::before {
+      counter-increment: num;
+      content: counter(num);
+      position: absolute; left: 0; top: 2px;
+      width: 22px; height: 22px; line-height: 22px;
+      border-radius: 50%; text-align: center;
+      font: 700 11px/22px var(--font);
+      color: #fff; background: var(--brand-primary);
+    }
+    .num-item strong { font-weight: 700; }
+    .num-item .small { display: block; font-size: 12px; color: var(--brand-text-secondary); }
+
+    .callout { margin-top: auto; background: var(--brand-surface-alt); border: 1px solid var(--brand-border); border-radius: 10px; padding: 12px 14px; }
+    .callout p { font-size: 12px; color: var(--brand-text-secondary); }
+
+    /* Print rules */
+    @page { size: 10in 5.625in; margin: 0.5in; }
+    @media print {
+      html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body > *:not(.slide-deck-page) { display: none !important; }
+      .slide-deck-page { width: 10in !important; height: 5.625in !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; }
+      .slide-deck-page:last-of-type { page-break-after: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-deck-page">
+    <header>
+      <h1>What You Get When You Partner with Sword</h1>
+      <div class="subtitle">Core deliverables (Part 1 of 2)</div>
+    </header>
+
+    <section class="two-col" aria-label="Core deliverables list">
+      <ol class="num-list" aria-label="Deliverables 1 and 2">
+        <li class="num-item">
+          <strong>Clinically Validated Digital PT</strong>
+          <span class="small">Structured MSK therapy overseen 100% by licensed DPTs.</span>
+        </li>
+        <li class="num-item">
+          <strong>Dedicated Hardware & Tech</strong>
+          <span class="small">Tablet + sensors / CV → real‑time precise feedback (no BYOD).</span>
+        </li>
+      </ol>
+      <ol class="num-list" aria-label="Deliverables 3 and 4" start="3">
+        <li class="num-item">
+          <strong>$0 Out‑of‑Pocket</strong>
+          <span class="small">Employer‑funded excepted benefit; HDHP/HSA compatible.</span>
+        </li>
+        <li class="num-item">
+          <strong>Hybrid Personalized Care</strong>
+          <span class="small">AI insights + clinician oversight drive adaptive progression.</span>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="callout" role="note" aria-label="Next slide cue">
+      <p><strong>Next:</strong> Guarantees, protection, scalability & expansion.</p>
+    </aside>
+  </div>
+</body>
+</html>

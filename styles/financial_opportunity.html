@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component: The Financial Opportunity</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+    :root {
+      --brand-blue: #0052FF; --brand-dark-blue: #1A2B4D; --brand-light-blue-bg: #F0F5FF; --brand-accent-red: #E53E3E;
+      --brand-secondary-yellow: #FFC107; --brand-light-gray: #E2E8F0; --brand-mid-gray: #A0AEC0; --brand-off-white: #F7FAFC;
+      --brand-page-bg: #FFFFFF; --brand-text-primary: #2D3748; --brand-text-secondary: #4A5568; --font-family-primary: 'Montserrat', sans-serif;
+    }
+    body { background: #EDF2F7; margin: 0; padding: 0.3in; font-family: var(--font-family-primary); }
+    .slide-deck-page { background: var(--brand-page-bg); color: var(--brand-text-primary); width: 10in; height: 5.625in; margin: 0 auto; display: flex; flex-direction: column; position: relative; box-sizing: border-box; overflow: hidden; padding: 40px 60px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+
+    .layout-content-full { display: flex; flex-direction: column; flex: 1; }
+    .mt-1 { margin-top: 1rem; } .mt-2 { margin-top: 1.5rem; } .mt-3 { margin-top: 2rem; }
+
+    h2 { font: 600 18pt/1.2 var(--font-family-primary); color: var(--brand-dark-blue); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--brand-light-gray); }
+    p { font: 400 11pt/1.6 var(--font-family-primary); color: var(--brand-text-secondary); margin: 0 0 10px; }
+
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .data-table th, .data-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--brand-light-gray); vertical-align: top; }
+    .data-table th { font: 700 9pt/1 var(--font-family-primary); color: var(--brand-text-secondary); text-transform: uppercase; letter-spacing: 0.4px; background: var(--brand-off-white); }
+    .data-table .table-header-bg { background: var(--brand-light-blue-bg); color: var(--brand-dark-blue); }
+
+    .callout { background: var(--brand-light-blue-bg); border-left: 5px solid var(--brand-blue); padding: 16px 18px; border-radius: 0 10px 10px 0; }
+    .center { text-align: center; }
+    .savings { font-weight: 700; color: var(--brand-blue); }
+
+    .footer { position: absolute; bottom: 32px; left: 60px; font-size: 9pt; color: var(--brand-mid-gray); }
+
+    @page { size: 10in 5.625in; margin: 0; }
+    @media print { html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .slide-deck-page { width: 10in !important; height: 5.625in !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; } }
+  </style>
+</head>
+<body>
+  <!-- Component: The Financial Opportunity -->
+  <div class="slide-deck-page">
+    <div class="layout-content-full">
+      <h2>The Financial Opportunity</h2>
+      <p>The “Value Divide” between Sword and market alternatives translates into significant, incremental net savings for the same member cohort.</p>
+      <table class="data-table mt-2">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Competitor "Digital MSK"</th>
+            <th class="table-header-bg">Sword Health</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Illustrative Annual Enrollment</td><td>500 Members</td><td class="table-header-bg">500 Members</td></tr>
+          <tr><td>Price Cap (PMPY)</td><td>$995</td><td class="table-header-bg"><strong>$799</strong></td></tr>
+          <tr><td><strong>Total Program Cost</strong></td><td><strong>$497,500</strong></td><td class="table-header-bg"><strong>$399,500</strong></td></tr>
+          <tr><td>Claims-Based ROI</td><td>2.4x</td><td class="table-header-bg"><strong>3.2x</strong></td></tr>
+          <tr><td>Gross Savings (Cost × ROI)</td><td>$1,194,000</td><td class="table-header-bg">$1,278,400</td></tr>
+          <tr class="net-savings-row"><td><strong>Net Savings</strong></td><td><strong>$696,500</strong></td><td class="table-header-bg"><strong>$878,900</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="callout mt-3 center">
+        <h3 class="mb-0">Incremental Net Savings with Sword: <span class="savings">+$182,400</span></h3>
+        <p>Higher ROI at a lower cost produces materially greater net savings for the same population.</p>
+      </div>
+    </div>
+    <div class="footer"></div>
+  </div>
+</body>
+</html>

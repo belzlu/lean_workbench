@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component: Conclusion — The Only Responsible Decision</title>
+  <style>
+    /* Font */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    /* Brand variables (match components) */
+    :root {
+      --brand-blue: #5993ea;
+      --brand-dark-blue: #1f222c;
+      --brand-light-blue-bg: #f0f5fb;
+      --brand-accent-red: #FF8383;
+      --brand-light-gray: #E7EAF0;
+      --brand-mid-gray: #A0AEC0;
+      --brand-text-primary: #1f222c;
+      --brand-text-secondary: #6B7280;
+      --page-bg: #fbf9f7;
+      --font-family-primary: 'Montserrat', sans-serif;
+    }
+
+    /* Page shell */
+    body { background: var(--page-bg); margin: 0; padding: 0.3in; font-family: var(--font-family-primary); }
+    .slide-deck-page { background: var(--page-bg); color: var(--brand-text-primary); width: 10in; height: 5.625in; margin: 0 auto; display: flex; flex-direction: column; position: relative; box-sizing: border-box; overflow: hidden; padding: 40px 60px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+    /* Typography */
+    h2 { font: 600 18pt/1.2 var(--font-family-primary); color: var(--brand-dark-blue); margin: 0 0 12px; }
+    h3 { font: 600 13pt/1.3 var(--font-family-primary); color: var(--brand-dark-blue); margin: 16px 0 8px; }
+    p { font: 400 11pt/1.6 var(--font-family-primary); color: var(--brand-text-secondary); margin: 0 0 10px; }
+
+    /* Bullets */
+    .bullets { margin: 10px 0 0; padding: 0; list-style: none; }
+    .bullets li { position: relative; padding-left: 1.4em; margin-bottom: 8px; font-size: 12pt; color: var(--brand-text-primary); }
+    .bullets li::before { content: '•'; position: absolute; left: 0; top: 0; font-size: 18px; font-weight: 700; color: var(--brand-dark-blue); }
+
+    /* Pull quote */
+    .pull-quote { font: 500 14pt/1.6 var(--font-family-primary); font-style: italic; color: var(--brand-text-primary); border-left: 4px solid var(--brand-accent-red); padding-left: 14px; margin: 16px 0 12px; }
+
+    /* Steps list */
+    .steps { margin: 8px 0 0 1.2em; }
+    .steps li { margin: 4px 0; font: 500 11pt/1.6 var(--font-family-primary); color: var(--brand-text-secondary); }
+
+    /* Footer */
+    .footer { position: absolute; bottom: 40px; left: 60px; font-size: 9pt; color: var(--brand-mid-gray); }
+
+    /* Print */
+    @page { size: 10in 5.625in; margin: 0; }
+    @media print {
+      html, body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .slide-deck-page { width: 10in !important; height: 5.625in !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Component: Conclusion — The Only Responsible Decision -->
+  <div class="slide-deck-page">
+    <h2>Conclusion: The Only Responsible Decision</h2>
+    <p>The evidence is clear: Sword delivers superior clinical care, precision technology, higher engagement, and guaranteed, claims-validated ROI.</p>
+
+    <h3>The Decision</h3>
+    <ul class="bullets">
+      <li>Give members a <strong>Doctor of Physical Therapy</strong> (Sword) — not a generic app with a coach.</li>
+      <li>Choose a partner that <strong>invests in innovation and outcomes</strong> — not one that cuts essential technology to boost margins.</li>
+      <li>Demand <strong>validated, claims-based ROI</strong> — not unreliable proxies.</li>
+    </ul>
+
+    <div class="pull-quote">“If you didn't pick Sword, you chose a solution that puts profits over people and falls short of the highest standard of care.”</div>
+
+    <h3>Next Steps</h3>
+    <ol class="steps">
+      <li>Finalize Opportunity Analysis.</li>
+      <li>Review Agreement & Guarantees (100% At-Risk).</li>
+      <li>Schedule Implementation Kick-off.</li>
+    </ol>
+
+    <div class="footer"></div>
+  </div>
+</body>
+</html>

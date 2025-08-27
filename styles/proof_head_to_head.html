@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component: The Proof — Head-to-Head</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+    :root { --brand-blue:#0052FF; --brand-dark-blue:#1A2B4D; --brand-light-blue-bg:#F0F5FF; --brand-accent-red:#E53E3E; --brand-light-gray:#E2E8F0; --brand-mid-gray:#A0AEC0; --brand-off-white:#F7FAFC; --brand-text-primary:#2D3748; --brand-text-secondary:#4A5568; --brand-page-bg:#FFFFFF; --font-family-primary:'Montserrat',sans-serif; }
+    body { background:#EDF2F7; margin:0; padding:0.3in; font-family:var(--font-family-primary); }
+    .slide-deck-page { background:var(--brand-page-bg); color:var(--brand-text-primary); width:10in; height:5.625in; margin:0 auto; display:flex; flex-direction:column; position:relative; box-sizing:border-box; overflow:hidden; padding:40px 60px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+
+    .layout-content-full { display:flex; flex-direction:column; flex:1; }
+    h2 { font:600 18pt/1.2 var(--font-family-primary); color:var(--brand-dark-blue); margin:0 0 12px; padding-bottom:10px; border-bottom:2px solid var(--brand-light-gray); }
+    p { font:400 11pt/1.6 var(--font-family-primary); color:var(--brand-text-secondary); margin:0 0 10px; }
+
+    .data-table { width:100%; border-collapse:collapse; margin-top:12px; }
+    .data-table th, .data-table td { padding:12px; text-align:left; border-bottom:1px solid var(--brand-light-gray); vertical-align:top; }
+    .data-table th { font:700 9pt/1 var(--font-family-primary); color:var(--brand-text-secondary); text-transform:uppercase; letter-spacing:.4px; background:var(--brand-off-white); }
+    .table-header-bg { background:var(--brand-light-blue-bg); color:var(--brand-dark-blue); }
+    .highlight-col { color:var(--brand-blue); font-weight:700; }
+
+    .footer { position:absolute; bottom:32px; left:60px; font-size:9pt; color:var(--brand-mid-gray); }
+    @page { size:10in 5.625in; margin:0; }
+    @media print { html,body{margin:0!important; padding:0!important; background:#fff!important; -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important;} .slide-deck-page{width:10in!important; height:5.625in!important; margin:0!important; box-shadow:none!important; page-break-after:always!important;} }
+  </style>
+</head>
+<body>
+  <!-- Component: The Proof — Head-to-Head -->
+  <div class="slide-deck-page">
+    <div class="layout-content-full">
+      <h2>The Proof: Head-to-Head Comparison</h2>
+      <p>Design choices drive quality, adherence, and financial value. Here’s how Sword compares on the dimensions that matter.</p>
+      <table class="data-table mt-2">
+        <thead>
+          <tr>
+            <th>Dimension of Value</th>
+            <th class="table-header-bg">Sword Health</th>
+            <th>Competitor "Digital MSK" (e.g., Hinge Health)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claims-Based ROI</strong></td>
+            <td class="highlight-col table-header-bg"><strong>3.2×</strong> (Independently validated)</td>
+            <td>~2.4× (Self-reported)</td>
+          </tr>
+          <tr>
+            <td><strong>Price Cap (PMPY)</strong></td>
+            <td class="highlight-col table-header-bg"><strong>$799</strong> (Apples-to-apples)</td>
+            <td>$995 (Apples-to-apples)</td>
+          </tr>
+          <tr>
+            <td><strong>Surgery-Risk Capability</strong></td>
+            <td class="highlight-col table-header-bg"><strong>DPT-led care + Predict AI</strong> addresses ~45% of spend tied to surgery</td>
+            <td>Mixed models & BYOD CV can’t reliably divert surgical cases</td>
+          </tr>
+          <tr>
+            <td><strong>Care Team</strong></td>
+            <td class="highlight-col table-header-bg"><strong>100% DPT-led</strong> (intake to graduation)</td>
+            <td>Coaches or mixed; PTs as escalation</td>
+          </tr>
+          <tr>
+            <td><strong>Feedback Mechanism</strong></td>
+            <td class="highlight-col table-header-bg"><strong>Real-time computer vision</strong> on a standardized tablet (Thrive Pad)</td>
+            <td>Passive video or smartphone-only CV (BYOD variability)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer"></div>
+  </div>
+</body>
+</html>

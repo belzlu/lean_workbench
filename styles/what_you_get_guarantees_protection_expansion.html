@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What You Get — Guarantees, Protection & Expansion (Component)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --brand-primary: #5D9CEC; /* sword-blue-500 */
+      --brand-accent: #F76B6A;  /* sword-coral-500 */
+      --brand-text: #1F222C;    /* sword-ink-900 */
+      --brand-text-secondary: #4A5568; /* sword-ink-700 */
+      --brand-surface: #FFFFFF;
+      --brand-surface-alt: #F7FAFC; /* sword-gray-50 */
+      --brand-border: #E2E8F0;  /* sword-gray-200 */
+      --font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body { margin: 0; padding: 0; background: var(--brand-surface-alt); font-family: var(--font); }
+
+    .slide-deck-page {
+      box-sizing: border-box;
+      width: 10in; height: 5.625in; margin: 0.25in auto; padding: 0.5in;
+      background: var(--brand-surface); color: var(--brand-text);
+      display: flex; flex-direction: column; gap: 0.25in;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    h1 { font: 800 28px/1.15 var(--font); margin: 0; }
+    h2 { font: 700 18px/1.2 var(--font); margin: 0; color: var(--brand-text-secondary); }
+    h3 { font: 700 14px/1.25 var(--font); margin: 0 0 8px 0; }
+    p, li { font: 400 14px/1.55 var(--font); margin: 0; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45in; align-items: start; }
+
+    /* Numbered list continuing from 4 → shows 5-8 */
+    .num-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: num 4; }
+    .num-item { position: relative; padding-left: 34px; }
+    .num-item::before {
+      counter-increment: num; content: counter(num);
+      position: absolute; left: 0; top: 2px; width: 22px; height: 22px; line-height: 22px; border-radius: 50%;
+      text-align: center; font: 700 11px/22px var(--font); color: #fff; background: var(--brand-primary);
+    }
+    .num-item .small { display: block; font-size: 12px; color: var(--brand-text-secondary); }
+
+    .card { background: var(--brand-surface-alt); border: 1px solid var(--brand-border); border-radius: 12px; padding: 0.28in; }
+    .card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .card .columns { columns: 2; column-gap: 0.35in; }
+    .card .small { font-size: 12px; color: var(--brand-text-secondary); }
+
+    .summary-callout { background: #FFF5F5; border: 1px solid var(--brand-accent); border-radius: 10px; padding: 0.24in 0.28in; }
+    .summary-callout p { font-size: 12.5px; }
+
+    /* Print rules */
+    @page { size: 10in 5.625in; margin: 0.5in; }
+    @media print {
+      html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body > *:not(.slide-deck-page) { display: none !important; }
+      .slide-deck-page { width: 10in !important; height: 5.625in !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; }
+      .slide-deck-page:last-of-type { page-break-after: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-deck-page">
+    <header>
+      <h1>Guarantees, Protection & Expansion</h1>
+      <h2>What Customers Get (cont.)</h2>
+    </header>
+
+    <section class="two-col">
+      <div aria-label="Items 5 to 8">
+        <ol class="num-list">
+          <li class="num-item"><strong>Outcome & Service Guarantees</strong><span class="small">ROI floor (2.0x), functional improvement & satisfaction credits.</span></li>
+          <li class="num-item"><strong>Budget & Quality Protection</strong><span class="small">Annual cap, SLAs & automatic credit if exceeded.</span></li>
+          <li class="num-item"><strong>Simple & Scalable Experience</strong><span class="small">Turnkey logistics & anytime therapy → adherence lift.</span></li>
+          <li class="num-item"><strong>Expanding Portfolio</strong><span class="small">Pelvic health & added MSK modules on unified platform.</span></li>
+        </ol>
+      </div>
+      <div aria-label="Performance & onboarding details">
+        <div class="card" aria-label="Performance Snapshot">
+          <h3>Performance Snapshot</h3>
+          <ul>
+            <li>ROI: <strong>3.0x projected</strong> (2.0x floor)</li>
+            <li>≥50% reach impairment-free status</li>
+            <li>≥8.0 / 10 satisfaction</li>
+            <li>Credits if any threshold missed</li>
+          </ul>
+          <p class="small" style="margin-top:8px;">
+            Claims-aligned DiD & validated functional assessments.
+          </p>
+        </div>
+        <div class="card" style="margin-top:0.28in;" aria-label="Onboarding Highlights">
+          <h3>Onboarding Highlights</h3>
+          <ul class="columns">
+            <li>Hardware shipped</li>
+            <li>Setup support</li>
+            <li>Initial assessment</li>
+            <li>Guided sessions</li>
+            <li>Progress tracking</li>
+            <li>Outcome surveys</li>
+            <li>ROI reporting</li>
+            <li>Credit triggers</li>
+          </ul>
+        </div>
+        <div class="summary-callout" style="margin-top:0.28in;" role="note" aria-label="Summary">
+          <p><strong>Summary:</strong> Risk-transferring, clinic-level quality, tech-enabled scale & measurable outcomes in one platform.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

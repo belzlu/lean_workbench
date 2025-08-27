@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exhibit 3: Net Savings Projection</title>
+    <!-- Google Font Import -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/00-variables.css">
+    <link rel="stylesheet" href="styles/01-base.css">
+    <link rel="stylesheet" href="styles/02-layouts.css">
+    <link rel="stylesheet" href="styles/03-typography.css">
+    <link rel="stylesheet" href="styles/04-components.css">
+    <link rel="stylesheet" href="styles/05-utilities.css">
+    <link rel="stylesheet" href="styles/06-chart-styles.css">
+    <link rel="stylesheet" href="styles/99-print.css">
+</head>
+<body>
+    <div class="page chart-page-container">
+        <div class="chart-grid-container">
+            <div class="chart-title">Exhibit 3: Sword Health Net Savings Outperformance vs. Market Alternative</div>
+            <div class="chart-subtitle">
+                Projected net savings at various member enrollment rates. The model demonstrates that for any given enrollment level, Sword Health's combination of a lower price cap and higher, claims-validated ROI yields significantly greater financial returns for the plan sponsor.
+            </div>
+            <div class="chart-area">
+                <svg class="chart-svg" viewBox="0 0 800 450">
+                    <title>Line chart showing Sword Health's net savings compared to a market alternative.</title>
+                    
+                    <!-- Y-Axis -->
+                    <g class="y-axis" transform="translate(50, 0)">
+                        <line x1="0" y1="50" x2="0" y2="400" class="axis-line" />
+                        <text x="-10" y="405" class="axis-text" text-anchor="end">$0M</text>
+                        <text x="-10" y="325" class="axis-text" text-anchor="end">$0.5M</text>
+                        <text x="-10" y="250" class="axis-text" text-anchor="end">$1.0M</text>
+                        <text x="-10" y="175" class="axis-text" text-anchor="end">$1.5M</text>
+                        <text x="-10" y="100" class="axis-text" text-anchor="end">$2.0M</text>
+                    </g>
+
+                    <!-- X-Axis -->
+                    <g class="x-axis" transform="translate(50, 400)">
+                        <line x1="0" y1="0" x2="700" y2="0" class="axis-line" />
+                        <text x="100" y="25" class="axis-text" text-anchor="middle">2.5%</text>
+                        <text x="350" y="25" class="axis-text" text-anchor="middle">5%</text>
+                        <text x="600" y="25" class="axis-text" text-anchor="middle">7.5%</text>
+                        <text x="350" y="45" class="axis-text" text-anchor="middle">Member Enrollment Rate</text>
+                    </g>
+
+                    <!-- Data Lines -->
+                    <g transform="translate(50, 0)">
+                        <!-- Market Alternative Line -->
+                        <path class="line-alt" d="M 100 337.5 L 350 262.5 L 600 187.5" />
+                        <g class="markers-alt">
+                            <circle class="marker-alt" cx="100" cy="337.5" r="5"></circle>
+                            <circle class="marker-alt" cx="350" cy="262.5" r="5"></circle>
+                            <circle class="marker-alt" cx="600" cy="187.5" r="5"></circle>
+                        </g>
+                        <text x="610" y="202.5" class="series-label" fill="var(--sword-gray-500)">Market Alternative ($995 Cap, 2.4x ROI)</text>
+
+                        <!-- Sword Health Line -->
+                        <path class="line-sword" d="M 100 325 L 350 241 L 600 137.5" />
+                        <g class="markers-sword">
+                            <circle class="marker-sword" cx="100" cy="325" r="5"></circle>
+                            <text class="value-label-sword" x="100" y="310">~$0.6M</text>
+                            
+                            <circle class="marker-sword" cx="350" cy="241" r="5"></circle>
+                            <text class="value-label-sword" x="350" y="226">$1.06M</text>
+
+                            <circle class="marker-sword" cx="600" cy="137.5" r="5"></circle>
+                            <text class="value-label-sword" x="600" y="122.5">~$1.7M</text>
+                        </g>
+                        <text x="610" y="152.5" class="series-label" fill="var(--sword-blue-500)">Sword Health ($799 Cap, 3.2x ROI)</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="chart-summary">
+                The chart illustrates the direct financial consequence of choosing a partner with a superior, claims-validated ROI and a more disciplined pricing structure. At every enrollment level, Sword Health creates more value, widening the net savings gap and reducing the payback period for NorthRiver's investment.
+            </div>
+            <div class="chart-footer">
+                <span>Confidential & Proprietary</span>
+                <span>Page 1</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

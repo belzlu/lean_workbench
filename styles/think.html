@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Strategic Proposal to Reclaim Musculoskeletal Spend</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+        :root {
+            --brand-blue: #5993eaff;
+            --brand-dark-blue: #1f222c;
+            --brand-light-blue-bg: #f0f5fb;
+            --brand-accent-red: #FF8383;
+            --brand-secondary-yellow: #FFD166;
+            --brand-light-gray: #E7EAF0;
+            --brand-page-bg: #fbf9f7ff;
+            --brand-off-white: #FFFDFB;
+            --brand-mid-gray: #A0AEC0;
+            --brand-dark-gray: #4d4d4d;
+            --brand-text-primary: #1f222c;
+            --brand-text-secondary: #6B7280;
+            --brand-text-on-dark: #ffffff;
+            --font-family-primary: 'Montserrat', sans-serif;
+        }
+        body {
+            background-color: var(--brand-page-bg);
+            font-family: var(--font-family-primary);
+            margin: 0;
+            padding: 0.3in;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            counter-reset: page-counter;
+        }
+        .document-page {
+            background-color: var(--brand-off-white);
+            color: var(--brand-text-primary);
+            width: 8.5in;
+            height: 11in;
+            margin: 0 auto 0.3in auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 0.75in;
+            counter-increment: page-counter;
+        }
+        .layout-hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%; }
+        .layout-content-full { display: flex; flex-direction: column; flex-grow: 1; }
+        .layout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; align-items: start; }
+        .layout-three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%; align-items: start; }
+        h1 { font: 600 28pt/1.2 var(--font-family-primary); color: var(--brand-text-primary); text-align: center; margin: 0; }
+        h2 { font: 600 18pt/1.2 var(--font-family-primary); color: var(--brand-text-primary); padding-bottom: 12px; border-bottom: 2px solid var(--brand-light-gray); margin: 0 0 1rem 0; }
+        h3 { font: 600 14pt/1.3 var(--font-family-primary); color: var(--brand-text-primary); margin: 0 0 0.5rem 0; }
+        p, li { font: 400 11pt/1.6 var(--font-family-primary); color: var(--brand-text-secondary); }
+        ul, ol { padding-left: 0; list-style: none; margin: 0; }
+        .footer { position: absolute; bottom: 0.5in; left: 0.75in; right: 0.75in; font-size: 9pt; color: var(--brand-dark-gray); display: flex; justify-content: space-between;}
+        .footer::after { content: counter(page-counter); }
+        .subtitle { font-size: 16pt; font-weight: 500; color: var(--brand-text-secondary); margin-top: 1.5rem; text-align: center; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(1.5in, 1fr)); gap: 0.15in; margin-top: 1.2rem; }
+        .kpi-card { background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.2in; text-align: center; display: flex; flex-direction: column; }
+        .kpi-card .value { font: 600 28pt/1.1 var(--font-family-primary); color: var(--brand-blue); }
+        .kpi-card .label { font: 600 11pt/1.4 var(--font-family-primary); color: var(--brand-text-secondary); margin-top: 8px; }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 1.2rem; }
+        .data-table th, .data-table td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 10pt; }
+        .data-table th { font-weight: 600; color: var(--brand-text-secondary); }
+        .data-table .highlight-col { font-weight: 600; color: var(--brand-blue); }
+        .slide-gradient { background-image: linear-gradient(135deg, var(--brand-light-blue-bg), var(--brand-off-white)); }
+        .feature-list li { padding-left: 2em; position: relative; margin-bottom: 0.8em; font-size: 11pt; line-height: 1.5; color: var(--brand-text-primary); }
+        .feature-list li::before { content: '✓'; position: absolute; left: 0; top: 0; font-weight: 600; font-size: 14pt; color: var(--brand-blue); }
+        .process-steps li { counter-increment: steps-counter; display: flex; align-items: flex-start; margin-bottom: 1.5rem; font-size: 11pt; font-weight: 500; color: var(--brand-text-primary); }
+        .process-steps li::before { content: counter(steps-counter); background-color: var(--brand-blue); color: white; font-weight: 600; border-radius: 50%; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; margin-right: 1rem; flex-shrink: 0; }
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="document-page slide-gradient">
+        <div class="layout-hero">
+            <div style="text-align: center;">
+                <p style="text-transform: uppercase; letter-spacing: 2px; color: var(--brand-text-secondary);">A Proposal for the CFO</p>
+                <h1 style="font-size: 42pt;">A Strategic Proposal to Reclaim Musculoskeletal Spend</h1>
+                <p class="subtitle">A Guaranteed Partnership to Reduce Costs, Improve Clinical Outcomes, and Deliver a World-Class Experience for Your Members.</p>
+                <div style="margin-top: 3rem; font-size: 11pt;">
+                    <p><strong>Prepared for:</strong> [CFO Name/Team]</p>
+                    <p><strong>Date:</strong> August 26, 2025</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>Executive Summary: The Financial Case for Differentiation</h2>
+            <p>This proposal presents a CFO-grade business case for adopting Sword Health. Our objective is to deliver guaranteed, claims-anchored savings that outperform alternative models by focusing on clinical differentiation and incremental value, not just convenience.</p>
+            <div class="layout-two-col mt-2">
+                <div>
+                    <h3>Key Pillars of Value</h3>
+                    <ul class="feature-list">
+                        <li><strong>Payer-Validated Results:</strong> Reconciliation is run on your own claims data, ensuring full transparency and credibility.</li>
+                        <li><strong>Shared Accountability:</strong> Sword assumes downside financial risk, with payments gated by rigorous, pre-defined quality and clinical thresholds.</li>
+                        <li><strong>Outcome-Based Economics:</strong> Fees are tied directly to member activation and clinically-validated improvement, with cost-containment structures for predictability.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Our Offer & Decision Ask</h3>
+                    <p>We propose a two-sided risk contract where Sword shares in generated savings and accepts downside financial risk on MSK spend for engaged members.</p>
+                    <h3 class="mt-2">Decision Ask</h3>
+                    <p>Approve this strategic partnership to deliver guaranteed, incremental savings and authorize joint workshops to finalize the financial model parameters.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>The MSK Challenge: Unmanaged Procedures Drive Volatile Spend</h2>
+            <p>The core financial problem in MSK is not simple pain—it's high-cost procedures. For a population like yours, baseline MSK spend is approximately <strong>$10.7M</strong>, with a staggering <strong>$4.8M (&#8776;45%)</strong> tied directly to surgery. This represents the single largest opportunity for incremental savings.</p>
+            <div class="kpi-grid mt-2">
+                <div class="kpi-card"><div class="value">$10.7M</div><div class="label">MSK Baseline Spend</div></div>
+                <div class="kpi-card"><div class="value">$4.8M</div><div class="label">Surgical MSK Spend</div></div>
+                <div class="kpi-card"><div class="value">45%</div><div class="label">Share of Spend Tied to Surgery</div></div>
+            </div>
+            <h3 class="mt-2">The Implication for the CFO</h3>
+            <p>Without a structural change that addresses the root cause of procedural spend, MSK will remain a top cost driver. The key is to concentrate interventions where spend concentrates—by ensuring completion of conservative care and diverting members from the surgical track early. This narrows financial variance and increases the value per dollar spent.</p>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+    
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>The Incrementality of a Superior Model</h2>
+            <p>Not all digital MSK solutions are created equal. The market offers a choice between convenience-oriented models (BYOD, coach-led) and clinically-differentiated models that deliver incremental, measurable value. The latter transfers risk off your P&L, while the former often masks it.</p>
+            <table class="data-table">
+                <thead><tr><th>Dimension</th><th>Sword (Clinical Intervention Model)</th><th>BYOD Competitor (Convenience Model)</th><th>So-What: Incremental Value</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Care Team</strong></td><td class="highlight-col">100% Doctor of Physical Therapy-Led</td><td>Mixed DPT/Coach Model</td><td>Clinical oversight shifts surgery intent.</td></tr>
+                    <tr><td><strong>Technology</strong></td><td class="highlight-col">Dedicated Tablet with Computer Vision</td><td>Phone CV (Bring-Your-Own-Device)</td><td>Uniform fidelity; removes equity barriers.</td></tr>
+                    <tr><td><strong>Measurement & Risk</strong></td><td class="highlight-col">Claims-Anchored ROI; Fees At Risk</td><td>Proxy KPIs; Limited Risk Transfer</td><td>Risk is transferred off your P&L.</td></tr>
+                </tbody>
+            </table>
+            <h3 class="mt-2">The "So-What" for the CFO</h3>
+            <p>The choice is between a partner that guarantees outcomes versus one that measures engagement. Sword’s model is designed to produce <strong>more net savings per dollar—guaranteed</strong>. This incrementality is the direct result of a clinical model that drives higher adherence and demonstrably reduces high-cost procedures.</p>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+    
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>The Sword Differentiator: Clinical Rigor</h2>
+            <p>Our approach is founded on clinical rigor and technological precision. This is not a wellness perk; it is a clinical intervention designed to solve a core cost driver. Every member receives care from a licensed <strong>Doctor of Physical Therapy (DPT)</strong>, ensuring the highest standard of evaluation and care progression.</p>
+             <div class="layout-two-col mt-2">
+                <div>
+                    <h3>100% DPT-Led Care</h3>
+                    <p>Unlike models that use health coaches as the first line, Sword ensures every member is under the direct care of a DPT. This clinical authority is essential for accurately diagnosing conditions, managing complex cases, and safely diverting members from unnecessary surgeries.</p>
+                </div>
+                <div>
+                    <h3>The Thrive Pad: Precision & Equity</h3>
+                    <p>We provide every member with our proprietary <strong>Thrive Pad tablet</strong> with computer vision. This eliminates the variability and equity gaps of "Bring-Your-Own-Device" (BYOD) models, ensuring every employee, especially those in a manufacturing setting, receives uniform, high-fidelity guidance.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>How Clinical Rigor Translates to Financial Value</h2>
+            <p>The "Anatomy of Advantage" illustrates how specific differentiators in our model create auditable P&L impact. Better clinical inputs and equitable technology lead to higher quality engagement, which in turn leads to more avoided high-cost events and validated net savings.</p>
+            <table class="data-table">
+                <thead><tr><th>Differentiator</th><th>Member Experience</th><th>Business Impact</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>100% DPT-Led Care</strong></td><td>Expert evaluation and personalized care plan.</td><td class="highlight-col">Higher surgery avoidance and lower variance.</td></tr>
+                    <tr><td><strong>Dedicated Thrive Pad</strong></td><td>Uniform, high-fidelity guidance; no tech friction.</td><td class="highlight-col">Higher engagement and completion rates.</td></tr>
+                    <tr><td><strong>Real-Time Feedback</strong></td><td>Continuous coaching for correct form and safety.</td><td class="highlight-col">Sustained functional gains (durable ROI).</td></tr>
+                    <tr><td><strong>Claims-Based Guarantee</strong></td><td>Peace of mind that the program is effective.</td><td class="highlight-col">Full risk transfer and budget predictability.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>Financial Opportunity & Projected ROI</h2>
+            <p>Implementing Sword redirects members away from high-cost interventions and into clinically effective care—unlocking meaningful, validated savings.</p>
+            <div class="layout-two-col mt-2">
+                <div>
+                    <h3>Projected Year 1 Impact</h3>
+                    <table class="data-table">
+                        <tbody>
+                            <tr><td>Baseline MSK Spend</td><td>$10.7M</td></tr>
+                            <tr><td>Projected Gross Savings</td><td>$1.6M</td></tr>
+                            <tr><td>Program Fees (At-Risk)</td><td>($520,000)</td></tr>
+                            <tr><td class="highlight-col">Projected Net Savings</td><td class="highlight-col">$1.08M</td></tr>
+                            <tr><td class="highlight-col">Projected ROI</td><td class="highlight-col">3.1x</td></tr>
+                            <tr><td>Guaranteed ROI Floor</td><td>2.0x (Claims-based)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h3>Net Savings vs. Competitor</h3>
+                    <div class="chart-container">
+                        <svg aria-labelledby="savings-comp-title" font-family="Montserrat, sans-serif" height="230" role="img" viewbox="0 0 420 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+                            <title id="savings-comp-title">Year 1 Net Savings: Sword vs. Hinge</title>
+                            <g><line stroke="var(--brand-light-gray)" stroke-width="1" x1="60" x2="380" y1="40" y2="40"></line><text fill="var(--brand-text-secondary)" font-size="10" text-anchor="end" x="54" y="44">$1.2M</text><line stroke="var(--brand-light-gray)" stroke-width="1" x1="60" x2="380" y1="85" y2="85"></line><text fill="var(--brand-text-secondary)" font-size="10" text-anchor="end" x="54" y="89">$1.0M</text><line stroke="var(--brand-light-gray)" stroke-width="1" x1="60" x2="380" y1="130" y2="130"></line><text fill="var(--brand-text-secondary)" font-size="10" text-anchor="end" x="54" y="134">$0.8M</text><line stroke="var(--brand-light-gray)" stroke-width="1" x1="60" x2="380" y1="175" y2="175"></line><text fill="var(--brand-text-secondary)" font-size="10" text-anchor="end" x="54" y="179">$0.6M</text><line stroke="var(--brand-light-gray)" stroke-width="1" x1="60" x2="380" y1="220" y2="220"></line><text fill="var(--brand-text-secondary)" font-size="10" text-anchor="end" x="54" y="224">$0.4M</text></g>
+                            <line stroke="var(--brand-dark-blue)" stroke-width="1.2" x1="60" x2="380" y1="220" y2="220"></line>
+                            <g><rect fill="var(--brand-mid-gray)" height="47" rx="6" width="60" x="110" y="173"></rect><text fill="var(--brand-dark-blue)" font-size="11" font-weight="600" text-anchor="middle" x="140" y="166">$0.386M</text><rect fill="var(--brand-blue)" height="146" rx="6" width="60" x="250" y="74"></rect><text fill="var(--brand-dark-blue)" font-size="11" font-weight="600" text-anchor="middle" x="280" y="66">$1.08M</text></g>
+                            <g fill="var(--brand-text-secondary)" font-size="11"><text text-anchor="middle" x="140" y="238">Competitor</text><text text-anchor="middle" x="280" y="238">Sword</text></g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+    
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>Guaranteed, Auditable Net Savings</h2>
+            <p>Downside is protected; methodology is auditable. We guarantee a claims-validated minimum ROI floor and tie fees to outcomes, with full actuary audit rights.</p>
+            <div class="layout-two-col mt-2">
+                <div>
+                     <h3>Guarantee & Measurement</h3>
+                    <ul class="feature-list">
+                        <li><strong>Guarantee:</strong> 2.0x ROI floor on the $799 cap; Sword credits/refunds up to 100% of fees to meet the floor.</li>
+                        <li><strong>Measurement:</strong> Difference-in-Differences on medical + pharmacy claims; actuary audit rights and right to replicate.</li>
+                        <li><strong>Security:</strong> HITRUST / SOC 2; enterprise data handling.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Methodology</h3>
+                    <table class="data-table">
+                         <thead><tr><th>Cohort</th><th>Pre</th><th>Post</th><th>Measure</th></tr></thead>
+                        <tbody>
+                            <tr><td>Treated</td><td>Claims baseline</td><td>Claims after start</td><td>&Delta; treated</td></tr>
+                            <tr><td>Control</td><td>Claims baseline</td><td>Claims aligned window</td><td>&Delta; control</td></tr>
+                            <tr class="highlight-col"><td colspan="3">Net impact</td><td>&Delta; treated &minus; &Delta; control</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+    
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>Head-to-Head Financial Comparison: Higher ROI, Lower Fee</h2>
+            <p>We outperform by design: DPT-led care and standardized technology drive higher adherence where spend concentrates. That yields a higher ROI and a lower fee per member—producing more net savings for the same enrollment.</p>
+            <table class="data-table">
+                <thead><tr><th>Metric (5% example)</th><th class="text-right">BYOD competitor</th><th class="text-right">Sword</th></tr></thead>
+                <tbody>
+                    <tr><td>Fee base (PMPY)</td><td class="text-right">$995</td><td class="text-right">$771 avg</td></tr>
+                    <tr><td>Gross savings (ROI)</td><td class="text-right">$1,194,000 (2.4x)</td><td class="text-right">$1,158,331 (3.0x)</td></tr>
+                    <tr><td>Net savings</td><td class="text-right">$696,500</td><td class="text-right">$772,617</td></tr>
+                    <tr class="highlight-col"><td>Total Y1 Value vs BYOD</td><td class="text-right">—</td><td class="text-right"><strong>$496,000</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+    
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>Designed for the Manufacturing Workforce</h2>
+            <p>Manufacturing workforces face unique barriers to consistent, guideline-concordant MSK care. Sword’s model removes access friction while preserving in-person-level accountability.</p>
+            <div class="layout-three-col mt-2">
+                 <div class="kpi-card"><h3>Manufacturing Realities</h3><p>Shift work, variable schedules, and physically demanding roles increase MSK risk and reduce clinic attendance. Sword eliminates travel/time barriers with at-home care while keeping DPT oversight.</p></div>
+                 <div class="kpi-card"><h3>Equity by Design</h3><p>A universal kit (Thrive Pad) standardizes the experience across job types and tech comfort levels—no BYOD gaps—so every member receives precise, real-time feedback.</p></div>
+                 <div class="kpi-card"><h3>Predictive Stewardship</h3><p>Our `Predict` technology identifies members on a surgery trajectory early and routes them into PT-first care, directly addressing the ~45% of MSK spend tied to surgery.</p></div>
+            </div>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+
+    <div class="document-page">
+        <div class="layout-content-full">
+            <h2>Implementation & Next Steps</h2>
+            <p>We propose a collaborative 90-120 day implementation to launch this innovative partnership and begin delivering measurable value.</p>
+            <div class="layout-two-col mt-2">
+                <div>
+                    <h3>Phased Rollout</h3>
+                    <ol class="process-steps">
+                        <li><strong>Weeks 1-4: Contracting & Spec:</strong> Finalize risk corridor parameters and the written reconciliation spec; stand up data feeds.</li>
+                        <li><strong>Weeks 5-8: Build & Integrate:</strong> EDI/data pipelines; member communications; provider alignment.</li>
+                        <li><strong>Weeks 9-12: Launch:</strong> Targeted outreach; member activation; early-cohort monitoring and reporting.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>Immediate Decision Ask</h3>
+                    <p>Approve the MSK value-based contract pilot and authorize the scheduling of joint actuarial workshops to finalize the risk corridor parameters and the written reconciliation specification.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+    
+    <div class="document-page slide-gradient">
+        <div class="layout-hero">
+            <h2>Conclusion: The Only Responsible Decision</h2>
+            <p>The evidence is clear: Sword delivers superior clinical care, precision technology, higher engagement, and guaranteed, claims-validated ROI.</p>
+            <div class="layout-two-col mt-2 text-center">
+                <div>
+                    <h3>The Decision</h3>
+                     <ul class="feature-list">
+                        <li>Give members a <strong>Doctor of Physical Therapy</strong>, not a generic app with a coach.</li>
+                        <li>Choose a partner that <strong>invests in outcomes</strong>, not one that cuts corners on technology.</li>
+                        <li>Demand <strong>validated, claims-based ROI</strong>, not unreliable proxies.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Next Steps</h3>
+                    <ol class="process-steps">
+                        <li>Finalize Opportunity Analysis.</li>
+                        <li>Review Agreement & Guarantees.</li>
+                        <li>Schedule Implementation Kick-off.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Sword Health Confidential</span><span></span></div>
+    </div>
+
+</body>
+</html>

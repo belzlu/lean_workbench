@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component: Opportunity Analysis & Financial Impact</title>
+  <style>
+    /* Font */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    /* Brand variables (match other components) */
+    :root {
+      --brand-blue: #5993ea;          /* primary */
+      --brand-dark-blue: #1f222c;     /* headings/text */
+      --brand-light-blue-bg: #f0f5fb; /* light fill */
+      --brand-accent-red: #FF8383;    /* accents */
+      --brand-teal: #4FD1C5;          /* positive bar */
+      --brand-light-gray: #E7EAF0;    /* borders */
+      --brand-mid-gray: #A0AEC0;      /* grid/labels */
+      --brand-dark-gray: #4d4d4d;     /* footer */
+      --brand-text-primary: #1f222c;  /* main text */
+      --brand-text-secondary: #6B7280;/* body text */
+      --page-bg: #fbf9f7;
+      --font-family-primary: 'Montserrat', sans-serif;
+    }
+
+    /* Page shell for standalone preview (16:9 slide) */
+    body { background: var(--page-bg); margin: 0; padding: 0.3in; font-family: var(--font-family-primary); }
+    .slide-deck-page {
+      background: var(--page-bg); color: var(--brand-text-primary);
+      width: 10in; height: 5.625in; margin: 0 auto;
+      display: flex; flex-direction: column; position: relative;
+      box-sizing: border-box; overflow: hidden; padding: 40px 60px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Layout */
+    .content { display: flex; flex-direction: column; flex: 1; }
+    .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: start; width: 100%; }
+    .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; } .mt-20 { margin-top: 20px; }
+
+    /* Typography */
+    h2 { font: 600 18pt/1.2 var(--font-family-primary); color: var(--brand-dark-blue); margin: 0 0 10px 0; }
+    h3 { font: 600 13pt/1.3 var(--font-family-primary); color: var(--brand-dark-blue); margin: 12px 0 10px; }
+    p { font: 400 11pt/1.6 var(--font-family-primary); color: var(--brand-text-secondary); margin: 0 0 10px; }
+
+    /* Table */
+    .data-table { width: 100%; border-collapse: collapse; border: 1px solid var(--brand-light-gray); border-radius: 10px; overflow: hidden; }
+    .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--brand-light-gray); font: 500 10.5pt/1.5 var(--font-family-primary); color: var(--brand-text-secondary); }
+    .data-table tr:last-child td { border-bottom: none; }
+    .right { text-align: right; }
+    .highlight { color: var(--brand-dark-blue); font-weight: 700; }
+    .subtle { color: var(--brand-text-secondary); }
+
+    /* Chart container */
+    .chart-card { background: #fff; border: 1px solid var(--brand-light-gray); border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 14px; }
+    .chart-title { font: 600 11pt/1.3 var(--font-family-primary); color: var(--brand-dark-blue); margin: 0 0 8px; }
+    .chart-source { font: 400 9pt/1.4 var(--font-family-primary); color: var(--brand-text-secondary); margin: 8px 2px 0; }
+
+    /* Footer (optional) */
+    .footer { position: absolute; bottom: 40px; left: 60px; font-size: 9pt; color: var(--brand-dark-gray); }
+
+    /* Print */
+    @page { size: 10in 5.625in; margin: 0; }
+    @media print {
+      html, body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .slide-deck-page { width: 10in !important; height: 5.625in !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Component: Opportunity Analysis & Financial Impact -->
+  <div class="slide-deck-page">
+    <div class="content">
+      <h2>Opportunity Analysis & Financial Impact</h2>
+      <p>Implementing Sword redirects members away from high-cost interventions and into clinically effective care—unlocking meaningful, validated savings.</p>
+
+      <div class="two-col mt-16">
+        <!-- Left: Impact table -->
+        <div>
+          <h3>Projected Year 1 Impact</h3>
+          <table class="data-table mt-12" aria-label="Projected Year 1 Impact">
+            <tbody>
+              <tr><td>Baseline MSK Spend</td><td class="right subtle">$10.7M</td></tr>
+              <tr><td>Projected Gross Savings</td><td class="right subtle">$1.6M</td></tr>
+              <tr><td>Program Fees (At-Risk)</td><td class="right subtle">($520,000)</td></tr>
+              <tr><td><span class="highlight">Projected Net Savings</span></td><td class="right"><span class="highlight">$1.08M</span></td></tr>
+              <tr><td><span class="highlight">Projected ROI</span></td><td class="right"><span class="highlight">3.1x</span></td></tr>
+              <tr><td>Guaranteed ROI Floor</td><td class="right subtle">2.0x (Claims-based)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right: Savings comparison chart -->
+        <div>
+          <div class="chart-card" role="group" aria-label="Year 1 Net Savings Comparison">
+            <div class="chart-title">Year 1 Net Savings Comparison</div>
+            <svg width="100%" height="230" viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, sans-serif" role="img" aria-labelledby="savings-comp-title">
+              <title id="savings-comp-title">Year 1 Net Savings: Sword vs. Hinge</title>
+              <!-- Grid -->
+              <g>
+                <line x1="60" y1="40" x2="380" y2="40" stroke="var(--brand-light-gray)" stroke-width="1" />
+                <text x="54" y="44" text-anchor="end" font-size="10" fill="var(--brand-text-secondary)">$1.2M</text>
+                <line x1="60" y1="85" x2="380" y2="85" stroke="var(--brand-light-gray)" stroke-width="1" />
+                <text x="54" y="89" text-anchor="end" font-size="10" fill="var(--brand-text-secondary)">$1.0M</text>
+                <line x1="60" y1="130" x2="380" y2="130" stroke="var(--brand-light-gray)" stroke-width="1" />
+                <text x="54" y="134" text-anchor="end" font-size="10" fill="var(--brand-text-secondary)">$0.8M</text>
+                <line x1="60" y1="175" x2="380" y2="175" stroke="var(--brand-light-gray)" stroke-width="1" />
+                <text x="54" y="179" text-anchor="end" font-size="10" fill="var(--brand-text-secondary)">$0.6M</text>
+                <line x1="60" y1="220" x2="380" y2="220" stroke="var(--brand-light-gray)" stroke-width="1" />
+                <text x="54" y="224" text-anchor="end" font-size="10" fill="var(--brand-text-secondary)">$0.4M</text>
+              </g>
+              <!-- Axis -->
+              <line x1="60" y1="220" x2="380" y2="220" stroke="var(--brand-dark-blue)" stroke-width="1.2" />
+              <!-- Bars: Hinge 0.386M, Sword 1.08M -->
+              <g>
+                <rect x="110" y="173" width="60" height="47" fill="var(--brand-mid-gray)" rx="6" />
+                <text x="140" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="var(--brand-dark-blue)">$0.386M</text>
+                <rect x="250" y="74" width="60" height="146" fill="var(--brand-teal)" rx="6" />
+                <text x="280" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="var(--brand-dark-blue)">$1.08M</text>
+              </g>
+              <!-- X labels -->
+              <g font-size="11" fill="var(--brand-text-secondary)">
+                <text x="140" y="238" text-anchor="middle">Hinge</text>
+                <text x="280" y="238" text-anchor="middle">Sword</text>
+              </g>
+            </svg>
+            <div class="chart-source">Higher engagement and surgery avoidance drive the differential.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component: Manufacturing Realities — Population Fit</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --brand-blue: #0052FF;
+      --brand-dark-blue: #1A2B4D;
+      --brand-light-blue-bg: #F0F5FF;
+      --brand-accent-red: #E53E3E;
+      --brand-light-gray: #E2E8F0;
+      --brand-mid-gray: #A0AEC0;
+      --brand-off-white: #F7FAFC;
+      --brand-page-bg: #FFFFFF;
+      --brand-text-primary: #2D3748;
+      --brand-text-secondary: #4A5568;
+      --font-family-primary: 'Montserrat', sans-serif;
+    }
+
+    body { background: #EDF2F7; margin: 0; padding: 0.3in; font-family: var(--font-family-primary); }
+    .slide-deck-page { background: var(--brand-page-bg); color: var(--brand-text-primary); width: 10in; height: 5.625in; margin: 0 auto; display: flex; flex-direction: column; position: relative; box-sizing: border-box; overflow: hidden; padding: 40px 60px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+
+    h2 { font: 600 18pt/1.2 var(--font-family-primary); color: var(--brand-dark-blue); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--brand-light-gray); }
+    h3 { font: 600 13pt/1.3 var(--font-family-primary); color: var(--brand-dark-blue); margin: 10px 0 6px; }
+    p { font: 400 11pt/1.6 var(--font-family-primary); color: var(--brand-text-secondary); margin: 0 0 10px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 14px; }
+    .card { background: var(--brand-off-white); border: 1px solid var(--brand-light-gray); border-radius: 12px; padding: 16px; }
+
+    .callout { margin-top: 18px; background: var(--brand-light-blue-bg); border-left: 5px solid var(--brand-blue); padding: 16px 18px; border-radius: 0 10px 10px 0; }
+
+    .footer { position: absolute; bottom: 32px; left: 60px; font-size: 9pt; color: var(--brand-mid-gray); }
+
+    @page { size: 10in 5.625in; margin: 0; }
+    @media print {
+      html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .slide-deck-page { width: 10in !important; height: 5.625in !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Component: Manufacturing Realities — Population Fit -->
+  <div class="slide-deck-page">
+    <h2>How We Fit Manufacturing Realities</h2>
+    <p>Manufacturing workforces face unique barriers to consistent, guideline-concordant MSK care. Sword’s model removes access friction while preserving in‑person‑level accountability.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Manufacturing Realities</h3>
+        <p>Shift work, variable schedules, and physically demanding roles increase MSK risk and reduce clinic attendance. Sword eliminates travel/time barriers with at‑home care while keeping DPT oversight and accountability.</p>
+      </div>
+      <div class="card">
+        <h3>Equity by Design</h3>
+        <p>Universal kit (Thrive Pad™ + accessories) standardizes the experience across job types and tech comfort levels—no BYOD gaps—so every member receives precise, real‑time feedback.</p>
+      </div>
+      <div class="card">
+        <h3>Predictive Stewardship</h3>
+        <p>Predict identifies members on a surgery trajectory early and routes them into PT‑first care, directly addressing the ~45% of MSK spend tied to surgery.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3 class="mb-0">Why This Matters</h3>
+      <p>For a physically demanding workforce, 100% access to DPTs and standardized, real‑time feedback isn’t a luxury—it’s the mechanism that drives correct‑rep adherence, completions, and reliable savings.</p>
+    </div>
+
+    <div class="footer"></div>
+  </div>
+</body>
+</html>

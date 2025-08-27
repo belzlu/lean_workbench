@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component: o1-pro – In‑Person PT Validation</title>
+  <style>
+    /* Font */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+    /* Brand variables (aligned with proposal_25) */
+    :root {
+      --brand-blue: #5993eaff;
+      --brand-dark-blue: #1f222c;
+      --brand-light-blue-bg: #f0f5fb;
+      --brand-accent-red: #FF8383;
+      --brand-secondary-yellow: #FFD166;
+      --brand-light-gray: #E7EAF0;
+      --brand-page-bg: #fbf9f7ff;
+      --brand-off-white: #FFFDFB;
+      --brand-mid-gray: #A0AEC0;
+      --brand-dark-gray: #4d4d4d;
+      --brand-text-primary: #1f222c;
+      --brand-text-secondary: #6B7280;
+      --brand-text-on-dark: #ffffff;
+      --font-family-primary: 'Montserrat', sans-serif;
+    }
+
+    /* Page shell for standalone preview (16:9 slide) */
+    body {
+      background: var(--brand-page-bg);
+      margin: 0;
+      padding: 0.3in;
+      font-family: var(--font-family-primary);
+    }
+    .slide-deck-page {
+      background: var(--brand-page-bg);
+      color: var(--brand-text-primary);
+      width: 10in;
+      height: 5.625in;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 40px 60px;
+    }
+
+    /* Layout utilities */
+    .layout-content-full { display: flex; flex-direction: column; flex-grow: 1; }
+    .layout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; align-items: start; }
+    .layout-two-col--centered { align-items: center; }
+    .mt-1-5 { margin-top: 1.5rem; }
+
+    /* Typography */
+    h2 { font: 600 17pt/1.2 var(--font-family-primary); color: var(--brand-text-primary); padding-bottom: 12px; border-bottom: 2px solid var(--brand-light-gray); margin: 0 0 1rem 0; }
+    p { font: 400 11pt/1.6 var(--font-family-primary); color: var(--brand-text-secondary); margin: 0 0 0.8rem 0; }
+
+    /* Quote block + placeholder (match proposal_25 styles) */
+    .quote-block { border-left: 4px solid var(--brand-blue); padding-left: 2rem; }
+    .quote-block p { font-size: 16pt; font-weight: 500; line-height: 1.5; color: var(--brand-text-primary); margin: 0; }
+    .quote-block .attribution { font-size: 12pt; font-weight: 600; color: var(--brand-text-secondary); margin-top: 1rem; }
+
+    .image-placeholder { background-color: var(--brand-light-gray); border: 2px dashed var(--brand-mid-gray); height: 80%; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+    .image-placeholder__text { font-weight: 600; color: var(--brand-dark-gray); }
+
+    /* Footer (optional) */
+    .footer { position: absolute; bottom: 40px; left: 60px; font-size: 9pt; color: var(--brand-dark-gray); }
+
+    /* Print */
+    @page { size: 10in 5.625in; margin: 0; }
+    @media print {
+      html, body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .slide-deck-page { width: 10in !important; height: 5.625in !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Component: o1-pro – Validated as Equivalent to In‑Person PT -->
+  <div class="slide-deck-page" data-id="o1-pro">
+    <div class="layout-content-full">
+      <h2>Validated as Equivalent to In‑Person PT</h2>
+      <div class="layout-two-col layout-two-col--centered mt-1-5">
+        <div class="quote-block">
+          <p>“Sword’s virtual physical therapy program was as effective as in-person care for pain and productivity improvement, but with higher engagement and satisfaction.”</p>
+          <p class="attribution">Journal of Medical Internet Research (JMIR), 2021</p>
+        </div>
+        <div class="image-placeholder">
+          <p class="image-placeholder__text">[Client Logo or Member Photo]</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"></div>
+  </div>
+</body>
+</html>

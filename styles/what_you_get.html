@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NorthRiver Manufacturing Proposal</title>
+    <style>
+        /* Import Google Font (Montserrat) */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+        body {
+            background-color: #F5F7FA; /* Light gray background */
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .page {
+            background-color: #FFFDFB; /* Off-white page color */
+            width: 8.5in;
+            height: 11in;
+            padding: 0.75in;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box; /* Ensures padding is included in width/height */
+            position: relative; /* Needed for absolute positioning of the footer */
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 {
+            font-size: 20pt;
+            font-weight: 700;
+            color: #1f222c; /* Dark text color */
+            margin: 0 0 1rem 0;
+            text-align: center;
+        }
+
+        .subheading {
+            font-size: 12pt;
+            color: #374151; /* Slightly lighter text color */
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse; /* Removes space between cell borders */
+        }
+
+        .data-table td {
+            padding: 1rem 0.5rem;
+            border-bottom: 1px solid #E7EAF0; /* Light gray bottom border for rows */
+            font-size: 12pt;
+            vertical-align: top;
+        }
+
+        /* Style the first column (labels) to be bold */
+        .data-table td:first-child {
+            font-weight: 600;
+            width: 30%; /* Assign a width to the label column */
+            color: #1f222c;
+        }
+
+        /* Style the second column (descriptions) */
+        .data-table td:last-child {
+            color: #374151;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .footer {
+            position: absolute; /* Position relative to the .page container */
+            bottom: 0.5in;
+            left: 0.75in;
+            right: 0.75in;
+            display: flex;
+            justify-content: space-between;
+            font-size: 9pt;
+            color: #4d4d4d; /* Dark gray footer text */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <h2>NorthRiver Receives a Comprehensive, Secure, and Fully Guaranteed MSK Platform</h2>
+        
+        <p class="subheading">No other MSK vendor offers this breadth of services with this level of accountability and low implementation lift (8-10 weeks).</p>
+
+        <table class="data-table">
+            <tbody>
+                <tr>
+                    <td>Programs Included</td>
+                    <td>Move (Prevention), Thrive (MSK Care), Bloom (Pelvic Health), Predict (Surgery-Risk Interception).</td>
+                </tr>
+                <tr>
+                    <td>Hardware Provided</td>
+                    <td>Thrive Pad (Tablet CV) and Bloom Pod (FDA-listed) kits shipped directly to every enrolled member.</td>
+                </tr>
+                <tr>
+                    <td>Clinical Team</td>
+                    <td>100% licensed Doctors of Physical Therapy and Pelvic Health Specialists.</td>
+                </tr>
+                <tr>
+                    <td>Security & Compliance</td>
+                    <td>HITRUST, SOC 2 Type II, HIPAA. Trust portal access provided.</td>
+                </tr>
+                <tr>
+                    <td>Analytics & Reporting</td>
+                    <td>Aligned to the contracted DiD model; partner dashboards for adoption, adherence, graduations, and claims impact.</td>
+                </tr>
+                <tr>
+                    <td>Guarantees</td>
+                    <td>100% of fees refunded if service pillars are unmet or financial outcomes are not delivered. Audit rights included.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <span>Confidential | A Proposal for NorthRiver Manufacturing</span>
+            <span>17</span>
+        </div>
+    </div>
+
+</body>
+</html>

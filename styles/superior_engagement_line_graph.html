@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component: Superior Engagement Line Graph</title>
+  <style>
+    /* Font */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+    /* Brand variables (aligned with proposal_25) */
+    :root {
+      --brand-blue: #5993eaff;
+      --brand-dark-blue: #1f222c;
+      --brand-light-blue-bg: #f0f5fb;
+      --brand-accent-red: #FF8383;
+      --brand-secondary-yellow: #FFD166;
+      --brand-light-gray: #E7EAF0;
+      --brand-page-bg: #fbf9f7ff;
+      --brand-off-white: #FFFDFB;
+      --brand-mid-gray: #A0AEC0;
+      --brand-dark-gray: #4d4d4d;
+      --brand-text-primary: #1f222c;
+      --brand-text-secondary: #6B7280;
+      --brand-text-on-dark: #ffffff;
+      --font-family-primary: 'Montserrat', sans-serif;
+    }
+
+    /* Page shell for standalone preview (16:9 slide) */
+    body {
+      background: var(--brand-page-bg);
+      margin: 0;
+      padding: 0.3in;
+      font-family: var(--font-family-primary);
+    }
+    .slide-deck-page {
+      background: var(--brand-page-bg);
+      color: var(--brand-text-primary);
+      width: 10in;
+      height: 5.625in;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 40px 60px;
+    }
+
+    /* Layout utilities */
+    .layout-content-full { display: flex; flex-direction: column; flex-grow: 1; }
+    .layout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; align-items: start; }
+    .mt-1-5 { margin-top: 1.5rem; }
+
+    /* Typography */
+    h2 { font: 600 17pt/1.2 var(--font-family-primary); color: var(--brand-text-primary); padding-bottom: 12px; border-bottom: 2px solid var(--brand-light-gray); margin: 0 0 1rem 0; }
+    h3 { font: 600 13pt/1.3 var(--font-family-primary); color: var(--brand-text-primary); margin: 0 0 0.5rem 0; }
+    p { font: 400 11pt/1.6 var(--font-family-primary); color: var(--brand-text-secondary); margin: 0 0 0.8rem 0; }
+
+    /* Bullets (match deck styling) */
+    .bullet-item { padding-left: 1.5em; position: relative; margin-bottom: 0.5em; font-size: 12pt; line-height: 1.5; color: var(--brand-text-primary); }
+    .bullet-item::before { content: '•'; position: absolute; left: 0; top: 0; font-weight: 600; font-size: 16pt; color: var(--brand-text-primary); }
+
+    /* Footer (optional) */
+    .footer { position: absolute; bottom: 40px; left: 60px; font-size: 9pt; color: var(--brand-dark-gray); }
+
+    /* Print */
+    @page { size: 10in 5.625in; margin: 0; }
+    @media print {
+      html, body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .slide-deck-page { width: 10in !important; height: 5.625in !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Component: Superior Engagement Line Graph -->
+  <div class="slide-deck-page">
+    <div class="layout-content-full">
+      <h2>Superior Engagement Line Graph</h2>
+      <div class="layout-two-col mt-1-5">
+        <div>
+          <h3>Trust in Clinical Expertise</h3>
+          <p>Members engage more when care is led by a dedicated Doctor of Physical Therapy. This clinical-grade experience builds credibility and adherence—especially among high-risk members.</p>
+          <ul class="mt-1-5">
+            <li class="bullet-item"><strong>10 ppt higher engagement</strong> than the market leader.</li>
+            <li class="bullet-item">Higher adherence directly translates to better clinical and financial outcomes.</li>
+          </ul>
+        </div>
+        <div>
+          <!-- Reusable SVG line graph (sized for 1/2 slide column) -->
+          <svg width="100%" height="220" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, sans-serif">
+            <!-- Axes -->
+            <line x1="40" y1="180" x2="380" y2="180" stroke="var(--brand-light-gray)" stroke-width="2"/>
+            <line x1="40" y1="20" x2="40" y2="180" stroke="var(--brand-light-gray)" stroke-width="2"/>
+            <!-- Series: Sword (solid) -->
+            <polyline points="40,90 120,70 200,50 280,40 360,30" fill="none" stroke="var(--brand-blue)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Series: Market (dashed) -->
+            <polyline points="40,150 120,135 200,125 280,120 360,118" fill="none" stroke="var(--brand-mid-gray)" stroke-width="3" stroke-linecap="round" stroke-dasharray="5,5"/>
+            <!-- Labels -->
+            <text x="30" y="40" text-anchor="end" font-size="12" fill="var(--brand-text-secondary)">High</text>
+            <text x="30" y="170" text-anchor="end" font-size="12" fill="var(--brand-text-secondary)">Low</text>
+            <text x="45" y="195" font-size="12" fill="var(--brand-text-secondary)">Start</text>
+            <text x="360" y="195" text-anchor="end" font-size="12" fill="var(--brand-text-secondary)">12 Weeks</text>
+            <!-- Endpoints and legends -->
+            <circle cx="360" cy="30" r="5" fill="var(--brand-blue)" />
+            <text x="300" y="20" font-weight="600" fill="var(--brand-blue)">Sword Health</text>
+            <circle cx="360" cy="118" r="5" fill="var(--brand-mid-gray)" />
+            <text x="270" y="105" font-weight="600" fill="var(--brand-mid-gray)">Market Leader</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="footer"></div>
+  </div>
+</body>
+</html>

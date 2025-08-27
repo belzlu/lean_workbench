@@ -5,4 +5,17 @@
   .slide-deck-page:last-of-type{page-break-after:auto}
   .page-break-before{page-break-before:always}
   .page-break-after{page-break-after:always}
+
+  /* Compact mode for late slides to prevent spill */
+  .page:nth-of-type(n+18){
+    --compact-scale: 0.94;
+    font-size: calc(1em * var(--compact-scale));
+    line-height: 1.35;
+  }
+  .page:nth-of-type(n+18) h1,
+  .page:nth-of-type(n+18) h2,
+  .page:nth-of-type(n+18) h3{margin:0.25rem 0 0.5rem}
+  .page:nth-of-type(n+18) .bullets li{margin:0.15rem 0}
+  .page:nth-of-type(n+18) .kpis{gap:0.5rem}
+  .page:nth-of-type(n+18) .kpi{padding:0.35rem 0.5rem}
 }
